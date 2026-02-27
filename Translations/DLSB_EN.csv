@@ -87,7 +87,7 @@ KinkyDungeonBuffDLSB_Spellweaver_telekinesishex,"Hexweaver: Your next melee weap
 
 KinkyDungeonBuffDLSB_Spellweaver_lighthex,"Hexweaver: Your next melee weapon attack deals an additional 30 holy damage and blinds/stuns the target."
 KinkyDungeonBuffDLSB_Spellweaver_shadowhex,"Hexweaver: Your next melee weapon attack deals an additional 30 shadow damage, x1.5 in shadow."
-KinkyDungeonBuffDLSB_Spellweaver_stealthhex,"Hexweaver: Your next melee weapon attack deals an additional 30 blast damage and turns you invisible."
+KinkyDungeonBuffDLSB_Spellweaver_stealthhex,"Hexweaver: Your next melee weapon attack deals an additional 20 blast damage, x3 against the unaware."
 KinkyDungeonBuffDLSB_Spellweaver_knowledgehex,"Hexweaver: Your next melee weapon attack deals an additional 20 blast damage and can super crit."
 
 
@@ -159,7 +159,7 @@ DLSB_PreparedSuccessChaos,"Your blade flashes with strange energy!"
 KinkyDungeonSpellDLSB_FancyFootwork,"Fancy Footwork"
 KinkyDungeonSpellDescriptionDLSB_FancyFootwork,"You have refined your form when making special attacks:|> Flèche can target an adjacent enemy to dash through them. Does not work on immobile enemies such as barricades or turrets.|> Displacement makes the target vulnerable if it strikes them while they are attacking."
 
-KinkyDungeonSpellDLSB_Blademistress,"Blade Mistress"
+KinkyDungeonSpellDLSB_Blademistress,"Blademistress"
 KinkyDungeonSpellDescriptionDLSB_Blademistress,"Your mastery of blades gives you the following bonuses:|> While wielding a Light weapon with higher than 130% base crit, it also applies to Spellweaver.|> While wielding a 2H, Heavy or Massive weapon, Spellweaver deals +5 more damage. This effect stacks."
 
 KinkyDungeonSpellDLSB_Mageblade,"Bound Weapon"

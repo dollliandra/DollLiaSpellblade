@@ -11,7 +11,7 @@
 // NOTE TO SELF:
 // Please remember to increment this when you update your own mod!
 // -Doll.Lia
-let DLSB_VER = 0.55
+let DLSB_VER = 0.56
 
 /**************************************************************
  * DLSB - Mod Configuration Menu
@@ -247,7 +247,7 @@ KDClassStart["DLSB_Spellblade"] = () => {
     KDGameData.StatMaxBonus.MP += 2.5;
 
     // Starting Supplies
-    KinkyDungeonSpellPoints = 3;
+    KinkyDungeonSpellPoints = 4;
     KDAddConsumable("RedKey", 1);
     KDAddConsumable("Pick", 1);
     KinkyDungeonGold = 100;
@@ -933,7 +933,7 @@ function DLSB_Spellweaver_BuffType(data, forceTag = null, forceDur = null){
         case "stealth":
             spellweaver_type            = "stun";
             spellweaver_color           = KDBaseLightGrey;
-            spellweaverBuff_Power       = KinkyDungeonFlags.get("DLSB_HexedBlade") ? DLSB_SPELLWEAVER_HEXED_POWER_UTIL : DLSB_SPELLWEAVER_POWER_UTIL
+            spellweaverBuff_Power       = DLSB_SPELLWEAVER_POWER_UTIL
             spellweaver_buffSprite      = "DLSB_Spellweaver_stealth";
             spellweaver_buffText        = "DLSB_Spellweaver_stealth";
             break;
@@ -1264,32 +1264,12 @@ KDEventMapSpell.playerAttack["DLSB_Spellweaver"] = (e, spell, data) => {
                     case "knowledge":
                         break;
                     case "stealth":
-                        // Just ripping this from Illusion Shrine because I'm drawing a blank.
                         if(KinkyDungeonFlags.get("DLSB_HexedBlade")){
-                            KinkyDungeonApplyBuffToEntity(KinkyDungeonPlayerEntity, {
-                                id: "ShadowStep",
-                                type: "SlowDetection",
-                                duration: 6 * 2,
-                                power: 0.667,
-                                player: true,
-                                enemies: true,
-                                endSleep: true,
-                                currentCount: -1,
-                                maxCount: 1,
-                                tags: ["SlowDetection", "hit", "cast"],
-                            });
-                            KinkyDungeonApplyBuffToEntity(KinkyDungeonPlayerEntity, {
-                                id: "ShadowStep2",
-                                type: "Sneak",
-                                duration: 6,
-                                power: Math.min(20, 6 * 2),
-                                player: true,
-                                enemies: true,
-                                endSleep: true,
-                                currentCount: -1,
-                                maxCount: 1,
-                                tags: ["Sneak", "hit", "cast"],
-                            });
+                            // If the target is unaware, SHRED THEM.
+                            if(!data.enemy.aware){
+                                KinkyDungeonPlayerBuffs[KDGameData.DollLia.Spellblade.spellweaver[0]].power *= 3;
+                                KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/" + "Fwoosh" + ".ogg", undefined, undefined);
+                            }
                         }
                         break;
                     case "physics":
@@ -1368,6 +1348,7 @@ KDEventMapSpell.playerAttack["DLSB_Spellweaver"] = (e, spell, data) => {
                     if(KinkyDungeonPlayerDamage?.clumsy){heavyTags++}
                     if(KinkyDungeonPlayerDamage?.massive){heavyTags++}
                     if(KinkyDungeonPlayerDamage?.heavy){heavyTags++}
+                    if(KinkyDungeonPlayerDamage?.tags && KinkyDungeonPlayerDamage?.tags.includes("DLSE_Colossal")){heavyTags++}
                     if(heavyTags){spellweaverDmg += heavyTags * 0.5}
                 }
 
@@ -2212,32 +2193,22 @@ KinkyDungeonLearnableSpells[2][3].push("DLSB_SpellweaverQueue");
 
 //#region Player Titles
 //////////////////////////////////////////////////
-let DLSB_KDPlayerTitlesLive = false;
-try{
-    KDPlayerTitles;                     // If player titles aren't live, this throws an exception.
-    DLSB_KDPlayerTitlesLive = true;     // Otherwise, player titles are live
-}catch(e){
-    ;
-}
-
-if(DLSB_KDPlayerTitlesLive){
-    KDPlayerTitles["DLSB_ClassSpellblade"] = {
-        "unlockCondition": () => {
-            return (KDGameData?.Class == "DLSB_Spellblade")
-        },
-        "priority": -100,
-        "color": "#c708e0ff",
-        "titleActive": () => {
-            return false;
-        },
-        "titleActivate": () => {
-            return false;
-        },
-        "titleDeactivate": () => {
-            return false;
-        },
-        "category": "Classes",
-        "icon": "None",
-    };
-    KDPlayerTitlesRefreshCategories();
-}
+KDPlayerTitles["DLSB_ClassSpellblade"] = {
+    "unlockCondition": () => {
+        return (KDGameData?.Class == "DLSB_Spellblade")
+    },
+    "priority": -100,
+    "color": "#c708e0ff",
+    "titleActive": () => {
+        return false;
+    },
+    "titleActivate": () => {
+        return false;
+    },
+    "titleDeactivate": () => {
+        return false;
+    },
+    "category": "Classes",
+    "icon": "None",
+};
+KDPlayerTitlesRefreshCategories()

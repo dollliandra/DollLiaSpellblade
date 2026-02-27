@@ -1,0 +1,8 @@
+Version 0.56:
+===============
+- BUFF: Spellblade now starts with an extra Spell Point.
+- Player titles are live!
+- Blade Twirl with Freezing Point (DollLia's Toy Box Mod) now fails if the weapon has no blade.
+- Blademistress recognizes the Colossal tag of weapons from DollLia's Toy Box.
+
+- BUFF: Invisibility Spellweaver: Now deals 20 damage, tripled against unaware targets, making it the highest damage spellweaver.
