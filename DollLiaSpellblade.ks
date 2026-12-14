@@ -372,14 +372,22 @@ let DLSB_Spellblade_FF = {
 }
 
 
-//#region Blademistress
+//#region Weapon Types
 // Does nothing but set a flag that other parts of the class will check.
 let DLSB_Spellblade_Blademistress = {
     name: "DLSB_Blademistress", tags: ["utility", "offense"], school: "Special", manacost: 0, components: [],
-    classSpecific: "DLSB_Spellblade", prerequisite: "DLSB_Displacement", hideWithout: "DLSB_Spellweaver",
+    classSpecific: "DLSB_Spellblade", prerequisite: "DLSB_Mageblade", hideWithout: "DLSB_Spellweaver",
     level:1, passive: true, type:"", onhit:"", time: 0, delay: 0, range: 0, lifetime: 0, power: 0, damage: "inert",
     events: [],
     learnFlags: ["DLSB_Blademistress"],     // Set a flag when you learn this spell, probably more performant than checking if you have the spell.
+}
+
+let DLSB_Spellblade_Nightblade = {
+    name: "DLSB_Nightblade", tags: ["utility", "offense"], school: "Special", manacost: 0, components: [],
+    classSpecific: "DLSB_Spellblade", prerequisite: "DLSB_Spellweaver", hideWithout: "DLSB_Spellweaver",
+    level:1, passive: true, type:"", onhit:"", time: 0, delay: 0, range: 0, lifetime: 0, power: 0, damage: "inert",
+    events: [],
+    learnFlags: ["DLSB_Nightblade", "DLSB_ArcaneArchery"],     // Set a flag when you learn this spell, probably more performant than checking if you have the spell.
 }
 
 
@@ -391,13 +399,13 @@ let DLSB_Spellblade_Blademistress = {
  ************************************************************************/
 let DLSB_Spellblade_HexedBlade = {
     name: "DLSB_HexedBlade", tags: ["utility", "offense"], school: "Special", manacost: 0, components: [],
-    classSpecific: "DLSB_Spellblade", prerequisite: "DLSB_Spellweaver", hideWithout: "DLSB_Spellweaver",
+    classSpecific: "DLSB_Spellblade", prerequisite: "DLSB_ArcaneSynergy", hideWithout: "DLSB_Spellweaver",
     level:1, passive: true, type:"", onhit:"", time: 0, delay: 0, range: 0, lifetime: 0, power: 0, damage: "inert",
     events: [
         {type: "DLSB_HexedBlade", trigger: "duringCrit"},
     ],
     learnFlags: ["DLSB_HexedBlade"],        // Set a flag when you learn this spell, probably more performant than checking if you have the spell.
-    spellPointCost: 2,                      // Make it cost 2
+    spellPointCost: 1,                      // Make it cost ?
 }
 
 KDAddEvent(KDEventMapSpell, "duringCrit", "DLSB_HexedBlade", (e, spell, data) => {
@@ -689,6 +697,8 @@ let DLSB_CHAOSWEAVER_POWER_BIND             = 2
 let DLSB_CHAOSWEAVER_POWER_BINDAMT          = 3
 let DLSB_CHAOSWEAVER_HEXED_POWER_BIND       = 2.5
 let DLSB_CHAOSWEAVER_HEXED_POWER_BINDAMT    = 4
+// Other
+let DLSB_ARCANEARCHERY_PENALTY              = 0.66
 
 let DLSB_Checked_Tags = ["fire", "ice", "earth", "electric", "air", "water", "latex", "latex_solid", "summon", "physics", "metal", "leather", "rope", "knowledge", "stealth", "light", "shadow"]//, "telekinesis"]
 let DLSB_Chaos_Tags = ["e_asylum","e_magicbelt","e_zombieorb", "e_ropemithril", "e_ropecelestial", "e_rope_vine", "e_rope_magic", "e_wrapblessed", "e_rubberbullet", "e_shadow", "e_crystal", "e_cables", "e_hairpin"]
@@ -1180,17 +1190,22 @@ function DLSB_Spellweaver_BuffType(data, forceTag = null, forceDur = null){
  * > Some future buffs (Crit) might trigger on beforeCrit or duringCrit.
  *********************************************************/
 KDEventMapSpell.playerAttack["DLSB_Spellweaver"] = (e, spell, data) => {
-    // console.log("PLAYER ATTACK")
-    // console.log(e)
-    // console.log(spell)
-    // console.log(data)
-    if ((!data.bullet || e.bullet
-        || (data?.bullet && data.bullet.bullet?.name == "SagittaBolt"))
-        //&& KinkyDungeonHasMana(e.cost != undefined ? e.cost : KinkyDungeonGetManaCost(spell, false, true))
-        
+    console.log("PLAYER ATTACK")
+    console.log(e)
+    console.log(spell)
+    console.log(data)
+
+    let arcaneArchery = KinkyDungeonFlags.get("DLSB_ArcaneArchery") && data?.bullet && data.bullet.bullet?.name.match(/Arrow/)
+
+    if (
+        // 1.) NOT a Bullet, or delivered by an acceptable bullet
+        (!data.bullet || e.bullet
+        || (data?.bullet && data.bullet.bullet?.name == "SagittaBolt") || arcaneArchery
+        )
+        // 3.) General Stuff
         && !data.miss && !data.disarm && data.targetX && data.targetY && data.enemy && KDHostile(data.enemy)
-        // Require the use of a weapon, OR Brawler perk.
-        && ((KinkyDungeonPlayerDamage.name && KinkyDungeonPlayerDamage.name != "Unarmed") || KinkyDungeonStatsChoice.get("Brawler"))
+        // Require the use of a weapon, OR Brawler perk, OR it's an arcane arrow.
+        && ((KinkyDungeonPlayerDamage.name && KinkyDungeonPlayerDamage.name != "Unarmed") || KinkyDungeonStatsChoice.get("Brawler") || arcaneArchery)
     ){
         // Check that we are using a melee weapon
         if (KDCheckPrereq(null, e.prereq, e, data)) {
@@ -1335,7 +1350,9 @@ KDEventMapSpell.playerAttack["DLSB_Spellweaver"] = (e, spell, data) => {
 
                 let spellweaverDmg  = KinkyDungeonPlayerBuffs[KDGameData.DollLia.Spellblade.spellweaver[0]]?.power;
                 let spellweaverCrit = KinkyDungeonPlayerBuffs[KDGameData.DollLia.Spellblade.spellweaver[0]]?.DLSB_Spellweaver_Crit;
-                if(KinkyDungeonFlags.get("DLSB_Blademistress")){
+
+                // Handle the weapon type upgrades here.
+                if(KinkyDungeonFlags.get("DLSB_Blademistress")){//KinkyDungeonFlags.get("DLSB_Nightblade")){
                     //console.log(KinkyDungeonPlayerDamage)
 
                     // Change crit modifier if weapon is light.
@@ -1344,6 +1361,8 @@ KDEventMapSpell.playerAttack["DLSB_Spellweaver"] = (e, spell, data) => {
                             spellweaverCrit = KinkyDungeonPlayerDamage.crit;
                         }
                     }
+                }
+                if(KinkyDungeonFlags.get("DLSB_Blademistress")){
                     let heavyTags = 0;
                     if(KinkyDungeonPlayerDamage?.clumsy){heavyTags++}
                     if(KinkyDungeonPlayerDamage?.massive){heavyTags++}
@@ -1351,6 +1370,8 @@ KDEventMapSpell.playerAttack["DLSB_Spellweaver"] = (e, spell, data) => {
                     if(KinkyDungeonPlayerDamage?.tags && KinkyDungeonPlayerDamage?.tags.includes("DLSE_Colossal")){heavyTags++}
                     if(heavyTags){spellweaverDmg += heavyTags * 0.5}
                 }
+                // Nerf damage dealt if arcane archery
+                if(arcaneArchery){spellweaverDmg *= DLSB_ARCANEARCHERY_PENALTY}
 
                 // Obtain all important stats from the buff itself.
                 KinkyDungeonDamageEnemy(data.enemy, {
@@ -1418,7 +1439,8 @@ let DLSB_Spellblade_Fleche = {name: "DLSB_Fleche", tags: ["stamina", "utility", 
     onhit:"", time:25, power: 0, 
     //minRange: 1.99, 
     castCondition: "DLSB_Fleche",
-    range: 3.99, size: 1, damage: ""
+    range: 3.99, size: 1, damage: "",
+    requireSpellweaver: true,
 }
 
 let DLSB_Spellblade_Displacement = {name: "DLSB_Displacement", tags: ["stamina", "utility", "offense"], school: "Special", prerequisite: "DLSB_Fleche", classSpecific: "DLSB_Spellblade", hideWithout: "DLSB_Spellweaver", manacost: 0, customCost: "DLSB_Displacement", components: [], level:1,
@@ -1489,22 +1511,57 @@ KDAddEvent(KDEventMapGeneric, "beforeCalcComp", "DLSB_Flecheplacement", (e, data
 });
 
 
-
-// SpellSpecial for Fleche
-KinkyDungeonSpellSpecials["DLSB_Fleche"] = (spell, _data, targetX, targetY, _tX, _tY, entity, _enemy, _moveDirection, _bullet, _miscast, _faction, _cast, _selfCast) => {
+// Simplify weapon checking by putting it all here.
+// > Used for Fleche, Displacement, Blade Twirl
+////////////////////////////////////////////////////////
+let TestSpellblade = (spell) => {
     if(KinkyDungeonPlayerDamage?.name && (KinkyDungeonPlayerDamage.name == "Unarmed")){
-        KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_NoWeapon"), KDBaseRed, 1, true);
+        if(spell.name == "DLSB_BladeTwirl"){KinkyDungeonSendTextMessage(8, TextGet("DLSB_BladeTwirlFail_NoWeapon"), KDBaseRed, 1, true);}
+        else{KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_NoWeapon"), KDBaseRed, 1, true);}
         return "Fail";
+    }
+    // Test invalid weapon types if you don't have the upgrade.
+    if(!KinkyDungeonFlags.get("DLSB_Blademistress")){
+        // Weapon cannot be colossal
+        if(KinkyDungeonPlayerDamage.tags && KinkyDungeonPlayerDamage.tags.includes("DLSE_Colossal")){
+            KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_InvalidWeapon_Colossal"), KDBaseRed, 1, true);
+            return "Fail";
+        }
+        // Weapon cannot be massive
+        if(KinkyDungeonPlayerDamage.massive){
+            KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_InvalidWeapon_Massive"), KDBaseRed, 1, true);
+            return "Fail";
+        }
+        // Weapon cannot be heavy
+        if(KinkyDungeonPlayerDamage.heavy){
+            KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_InvalidWeapon_Heavy"), KDBaseRed, 1, true);
+            return "Fail";
+        }
+        // Weapon cannot be 2H, UNLESS it is a thrusting sword.
+        if(KinkyDungeonPlayerDamage.clumsy && !(KinkyDungeonPlayerDamage.events && KinkyDungeonPlayerDamage.events.find((someEvent) => someEvent.type == "ChangeDamageVulnerable"))){
+            KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_InvalidWeapon_Clumsy"), KDBaseRed, 1, true);
+            return "Fail";
+        }
     }
     // Need legs to cast.
     if(KinkyDungeoCheckComponents({components: ["Legs"]}).failed.length > 0){
         KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_NoLegs"), KDBaseRed, 1, true);
         return "Fail";
     }
-    if(!KDGameData.DollLia.Spellblade?.spellweaver[0]){
+    if(spell.requireSpellweaver && !KDGameData.DollLia.Spellblade?.spellweaver[0]){
         KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_NoSpellweaver"), KDBaseRed, 1, true);
-        return "Fail";
+        return "Fail"
     }
+}
+
+
+
+
+// SpellSpecial for Fleche
+KinkyDungeonSpellSpecials["DLSB_Fleche"] = (spell, _data, targetX, targetY, _tX, _tY, entity, _enemy, _moveDirection, _bullet, _miscast, _faction, _cast, _selfCast) => {
+    // Test most things.
+    if(TestSpellblade(spell) == "Fail") return "Fail";
+
     let cost = KDAttackCost().attackCost + KDSprintCost(undefined, undefined, true);
     let en = KinkyDungeonEntityAt(targetX, targetY);
     let dist = null;
@@ -1602,15 +1659,9 @@ KinkyDungeonSpellSpecials["DLSB_Fleche"] = (spell, _data, targetX, targetY, _tX,
 // SpellSpecial for Displacement
 // Make a weapon attack at a target, then move up to two spaces away.
 KinkyDungeonSpellSpecials["DLSB_Displacement"] = (spell, _data, targetX, targetY, _tX, _tY, entity, _enemy, _moveDirection, _bullet, _miscast, _faction, _cast, _selfCast) => {
-    if(KinkyDungeonPlayerDamage?.name && (KinkyDungeonPlayerDamage.name == "Unarmed")){
-        KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_NoWeapon"), KDBaseRed, 1, true);
-        return "Fail";
-    }
-    // Need legs to cast.
-    if(KinkyDungeoCheckComponents({components: ["Legs"]}).failed.length > 0){
-        KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_DisplacementFail_NoLegs"), KDBaseRed, 1, true);
-        return "Fail";
-    }
+    // Test most things.
+    if(TestSpellblade(spell) == "Fail") return "Fail";
+
     let cost = KDAttackCost().attackCost + 2*KDSprintCost(undefined, undefined, true);
     let en = KinkyDungeonEntityAt(targetX, targetY);
     let space = false;
@@ -1742,64 +1793,61 @@ KDAddEvent(KDEventMapSpell, "toggleSpell", "DLSB_BladeTwirl", (e, spell, data) =
             KinkyDungeonSendTextMessage(5, TextGet("DLSB_BladeTwirlFail_NoWill"), KDBaseOrange, 10);
             return;
         }
-        // Check that the player has a weapon equipped.
-        if(KinkyDungeonPlayerDamage?.name && (KinkyDungeonPlayerDamage.name != "Unarmed")){
 
-            // Freezing Point from Toy Box
-            if(KinkyDungeonPlayerDamage.name == "DLSE_FreezingPoint"
-               &&  KDGameData.DollLia?.ToyBox
-               &&  !KDGameData.DollLia.ToyBox.freezingPointLoaded
-            ){
-                KinkyDungeonSendTextMessage(5, TextGet("DLSB_BladeTwirlFail_FreezingPoint"), KDBaseOrange, 10);
-                return;
-            }
+        if(TestSpellblade(spell) == "Fail") return;
 
-            if(KinkyDungeonStatMana >= KinkyDungeonGetManaCost(spell, false, false)){
-                if (KinkyDungeonStatStamina >= KinkyDungeonGetStaminaCost(spell, false, false)) {
-                    // Should never happen unless I give this a duration.
-                    if (KinkyDungeonPlayerBuffs.DLSB_BladeTwirl) {
-                        KinkyDungeonExpireBuff(KinkyDungeonPlayerEntity, "DLSB_BladeTwirl");
-                    }
-                    KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/DLSB_Twirl.ogg", undefined, 0.3);
+        // Freezing Point from Toy Box
+        if(KinkyDungeonPlayerDamage.name == "DLSE_FreezingPoint"
+            &&  KDGameData.DollLia?.ToyBox
+            &&  !KDGameData.DollLia.ToyBox.freezingPointLoaded
+        ){
+            KinkyDungeonSendTextMessage(5, TextGet("DLSB_BladeTwirlFail_FreezingPoint"), KDBaseOrange, 10);
+            return;
+        }
 
-
-                    ///////////////////////////////
-                    // KDTestSpellHits() Version //
-                    ///////////////////////////////
-                    if(KDModSettings["DLSBMCM"]["DLSBMCM_TestSpellHits"]){
-                        // Set flag that you are blade twirling.
-                        KinkyDungeonSetFlag("DLSB_BladeTwirling", 1);
-                    }
-                    ///////////////////////////////
-                    // Mod Compatibility Version //
-                    ///////////////////////////////
-                    // Legacy code from an old implementation of Blade Twirl.
-                    else{
-                        // Buff that will never be seen by the player, as it lasts no time.
-                        KinkyDungeonApplyBuffToEntity(KinkyDungeonPlayerEntity, {
-                            id: "DLSB_BladeTwirl",
-                            type: "Block",
-                            aura: "#ffaa44",
-                            //buffSprite: true,
-                            power: 9999,                // Arbitrarily large block.  Power is multiplied by 100.
-                            duration: e.time,
-                            //tags: ["attack"],
-                        });
-                    }
-                    // Handle spending costs, etc.
-                    KDChangeMana(spell.name, "spell", "cast", -KinkyDungeonGetManaCost(spell, false, false));
-                    KDChangeStamina(spell.name, "spell", "cast", -KinkyDungeonGetStaminaCost(spell, false, false));
-                    KinkyDungeonSendTextMessage(5, TextGet("DLSB_BladeTwirlSuccess"), KDBaseOrange, 10);
-                    KDTriggerSpell(spell, data, false, false);
-                    KinkyDungeonAdvanceTime(1);
-                } else {
-                    KinkyDungeonSendTextMessage(5, TextGet("DLSB_BladeTwirlFail_NoStamina"), KDBaseOrange, 10);
+        if(KinkyDungeonStatMana >= KinkyDungeonGetManaCost(spell, false, false)){
+            if (KinkyDungeonStatStamina >= KinkyDungeonGetStaminaCost(spell, false, false)) {
+                // Should never happen unless I give this a duration.
+                if (KinkyDungeonPlayerBuffs.DLSB_BladeTwirl) {
+                    KinkyDungeonExpireBuff(KinkyDungeonPlayerEntity, "DLSB_BladeTwirl");
                 }
-            }else{
-                KinkyDungeonSendTextMessage(5, TextGet("DLSB_BladeTwirlFail_NoMana"), KDBaseOrange, 10);
+                KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/DLSB_Twirl.ogg", undefined, 0.3);
+
+
+                ///////////////////////////////
+                // KDTestSpellHits() Version //
+                ///////////////////////////////
+                if(KDModSettings["DLSBMCM"]["DLSBMCM_TestSpellHits"]){
+                    // Set flag that you are blade twirling.
+                    KinkyDungeonSetFlag("DLSB_BladeTwirling", 1);
+                }
+                ///////////////////////////////
+                // Mod Compatibility Version //
+                ///////////////////////////////
+                // Legacy code from an old implementation of Blade Twirl.
+                else{
+                    // Buff that will never be seen by the player, as it lasts no time.
+                    KinkyDungeonApplyBuffToEntity(KinkyDungeonPlayerEntity, {
+                        id: "DLSB_BladeTwirl",
+                        type: "Block",
+                        aura: "#ffaa44",
+                        //buffSprite: true,
+                        power: 9999,                // Arbitrarily large block.  Power is multiplied by 100.
+                        duration: e.time,
+                        //tags: ["attack"],
+                    });
+                }
+                // Handle spending costs, etc.
+                KDChangeMana(spell.name, "spell", "cast", -KinkyDungeonGetManaCost(spell, false, false));
+                KDChangeStamina(spell.name, "spell", "cast", -KinkyDungeonGetStaminaCost(spell, false, false));
+                KinkyDungeonSendTextMessage(5, TextGet("DLSB_BladeTwirlSuccess"), KDBaseOrange, 10);
+                KDTriggerSpell(spell, data, false, false);
+                KinkyDungeonAdvanceTime(1);
+            } else {
+                KinkyDungeonSendTextMessage(5, TextGet("DLSB_BladeTwirlFail_NoStamina"), KDBaseOrange, 10);
             }
         }else{
-            KinkyDungeonSendTextMessage(5, TextGet("DLSB_BladeTwirlFail_NoWeapon"), KDBaseOrange, 10);
+            KinkyDungeonSendTextMessage(5, TextGet("DLSB_BladeTwirlFail_NoMana"), KDBaseOrange, 10);
         }
     }
 });
@@ -2161,6 +2209,7 @@ KinkyDungeonSpellList["Special"].push(DLSB_Spellblade_HexedBlade);
 KinkyDungeonSpellList["Special"].push(DLSB_Spellblade_SpellweaverQueue);
 
 KinkyDungeonSpellList["Special"].push(DLSB_Spellblade_Blademistress);
+KinkyDungeonSpellList["Special"].push(DLSB_Spellblade_Nightblade);
 
 // KinkyDungeonLearnableSpells[2][0].splice((KinkyDungeonLearnableSpells[2][0].indexOf("LeashSkill")+1),0,"DLSB_Spellweaver");
 // KinkyDungeonLearnableSpells[2][0].splice((KinkyDungeonLearnableSpells[2][0].indexOf("DLSB_Spellweaver")+1),0,"DLSB_SpellbladeOffhand");
@@ -2175,11 +2224,12 @@ KinkyDungeonLearnableSpells[2][1].push("DLSB_Preparation");
 // Col 2 - Misc
 KinkyDungeonLearnableSpells[2][2].push("DLSB_ArcaneSynergy");
 KinkyDungeonLearnableSpells[2][2].push("DLSB_Mageblade");
+KinkyDungeonLearnableSpells[2][2].push("DLSB_Nightblade");         // Not sure if balanced.
+KinkyDungeonLearnableSpells[2][2].push("DLSB_HexedBlade");
 // Col 3 - Upgrades
-KinkyDungeonLearnableSpells[2][3].push("DLSB_FancyFootwork");
-KinkyDungeonLearnableSpells[2][3].push("DLSB_Blademistress");         // Not sure if balanced.
-KinkyDungeonLearnableSpells[2][3].push("DLSB_HexedBlade");
 KinkyDungeonLearnableSpells[2][3].push("DLSB_SpellweaverQueue");
+KinkyDungeonLearnableSpells[2][3].push("DLSB_Blademistress");         // Not sure if balanced.
+KinkyDungeonLearnableSpells[2][3].push("DLSB_FancyFootwork");
 
 
 
