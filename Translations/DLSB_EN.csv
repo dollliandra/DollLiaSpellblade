@@ -195,3 +195,13 @@ KDDLSB_DisplacementSuccess,You stylishly backflip away from your target!
 
 KDPlayerTitle_DLSB_ClassSpellblade,Spellblade
 KDPlayerTitleDesc_DLSB_ClassSpellblade,Unlocked by playing as the Spellblade class.
+
+
+
+
+
+
+KinkyDungeonInventoryItemDLSP_Spindle,Spindle
+KinkyDungeonInventoryItemDLSP_SpindleDesc,"Meant for spinning yarn, but it is -quite- pointy..."
+KinkyDungeonInventoryItemDLSP_SpindleDesc2,"Deals pierce damage. Deals 25 damage instead on vulnerable targets."
+ItemPickupDLSP_Spindle,"You pick up a drop spindle for spinning yarn."

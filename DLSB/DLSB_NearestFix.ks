@@ -51,6 +51,7 @@ KDAddEvent(KDEventMapGeneric, "afterModSettingsLoad", "DLSB_SpriteNearestFix", (
         "DLSB_HexedAlly.png",
     ]
     let DLSB_ItemsList = [
+        "DLSP_Spindle.png"
     ]
     let DLSB_SpellsList = [
         "DLSB_Displacement.png",

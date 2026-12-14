@@ -225,9 +225,9 @@ function DLSB_Init_SpellbladeSave(){
 KDClassStart["DLSB_Spellblade"] = () => {
     // Spellblade should start with a Foil equipped.
     KinkyDungeonInventoryAddWeapon("Knife");
-    KinkyDungeonInventoryAddWeapon("Foil");
-    KDGameData.PreviousWeapon = ["Foil", "Knife", "Unarmed", "Unarmed"];
-    KDSetWeapon("Foil");
+    KinkyDungeonInventoryAddWeapon("DLSP_Spindle");
+    KDGameData.PreviousWeapon = ["DLSP_Spindle", "Knife", "Unarmed", "Unarmed"];
+    KDSetWeapon("DLSP_Spindle");
 
     // Class-specific passive goes here
     KDPushSpell(KinkyDungeonFindSpell("DLSB_Spellweaver"));
@@ -1171,6 +1171,9 @@ function DLSB_Spellweaver_BuffType(data, forceTag = null, forceDur = null){
             {type: "DLSB_Spellweaver", trigger: "tick"},
             {type: "DLSB_Spellweaver", trigger: "expireBuff"},
             // TODO - Could I put buffs here?  Didn't seem to work.
+
+
+            {type: "DLSB_Spellweaveeeeee", trigger: "playerAttack"},
         ]
     });
 
