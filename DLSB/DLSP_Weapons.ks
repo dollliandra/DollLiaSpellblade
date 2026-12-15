@@ -1,4 +1,4 @@
-
+// Spindle - Starter Weapon
 KinkyDungeonWeapons["DLSP_Spindle"] = {
     name: "DLSP_Spindle", damage: 1.5, chance: 1.5, staminacost: 1.5, type: "pierce", unarmed: false, rarity: 3, shop: true, sfx: "Miss",
     tags: ["sword"],
