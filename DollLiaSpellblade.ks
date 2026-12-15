@@ -720,6 +720,7 @@ let DLSB_Checked_Tags = ["fire", "ice", "earth", "electric", "air", "water", "la
 let DLSB_Chaos_Tags = ["e_asylum","e_magicbelt","e_zombieorb", "e_ropemithril", "e_ropecelestial", "e_rope_vine", "e_rope_magic", "e_wrapblessed", "e_rubberbullet", "e_shadow", "e_crystal", "e_cables", "e_hairpin"]
 let DLSB_All_Possible_Tags = DLSB_Checked_Tags.concat(DLSB_Chaos_Tags)
 
+let DLSB_SpellweaverExclusions = ["DLSE_WhipStrike"]
 
 //#region Generate Spellweaver
 function DLSB_Spellweaver_BuffType(data, forceTag = null, forceDur = null){
@@ -744,6 +745,9 @@ function DLSB_Spellweaver_BuffType(data, forceTag = null, forceDur = null){
         spellTag = forceTag;
     }
     else if(data){
+        // Exclude certain spells
+        if(DLSB_SpellweaverExclusions.includes(data.spell.name)){return;}
+
         // Force certain overrides.
         if(data.spell.name == "TrueSteel"){spellTag = "knowledge"}
         else{
