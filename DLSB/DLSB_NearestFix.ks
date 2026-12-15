@@ -59,6 +59,7 @@ KDAddEvent(KDEventMapGeneric, "afterModSettingsLoad", "DLSB_SpriteNearestFix", (
         "DLSB_Mageblade.png",
         "DLSB_BladeTwirl.png",
         "DLSB_Preparation.png",
+        "DLSB_Spellfletching.png",
     ]
     let DLSB_BulletsList = [
     ]

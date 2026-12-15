@@ -162,8 +162,8 @@ KinkyDungeonSpellDescriptionDLSB_FancyFootwork,"You have refined your form when 
 KinkyDungeonSpellDLSB_Blademistress,"Blademistress"
 KinkyDungeonSpellDescriptionDLSB_Blademistress,"Your mastery of blades gives you the following bonuses:|> You can perform Spellblade actions with any melee weapon.|> While wielding a Light weapon with higher than 130% base crit, it also applies to Spellweaver.|> Spellweaver deals +5 more damage if your weapon is 2H, Heavy, or Massive. This effect stacks."
 
-KinkyDungeonSpellDLSB_Nightblade,"Spellfletching"
-KinkyDungeonSpellDescriptionDLSB_Nightblade,"You can enchant your arrows and bolts with Spellweaver, but at a 33% damage penalty."
+KinkyDungeonSpellDLSB_Spellfletching,"Spellfletching"
+KinkyDungeonSpellDescriptionDLSB_Spellfletching,"You can enchant your arrows and bolts with Spellweaver. The enchantment is 33% weaker when applied this way.|---|Cannot be used at the same time as other arrow-converting spells such as Fire Arrows."
 
 KinkyDungeonSpellDLSB_Mageblade,"Bound Weapon"
 KinkyDungeonSpellDescriptionDLSB_Mageblade,"Ritualistically bind yourself to a weapon over 5 turns, empowering it:|> The weapon's stamina cost is reduced by 1% per 10 Max MP, up to a max of 30%.|> The weapon can be wielded without arms while you have a Spellweaver charge, but with reduced accuracy."

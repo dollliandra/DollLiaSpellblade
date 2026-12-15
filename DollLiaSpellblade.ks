@@ -383,13 +383,15 @@ let DLSB_Spellblade_Blademistress = {
 }
 
 let DLSB_Spellblade_Nightblade = {
-    name: "DLSB_Nightblade", tags: ["utility", "offense"], school: "Special", manacost: 0, components: [],
+    name: "DLSB_Spellfletching", tags: ["utility", "offense", "arrow"], school: "Special", manacost: 0, components: [],
     classSpecific: "DLSB_Spellblade", prerequisite: "DLSB_Spellweaver", hideWithout: "DLSB_Spellweaver",
-    level:1, passive: true, type:"", onhit:"", time: 0, delay: 0, range: 0, lifetime: 0, power: 0, damage: "inert",
+    level:1, onhit:"", time: 0, delay: 0, range: 0, lifetime: 0, power: 0, damage: "inert",
+    type:"passive", defaultOff: false, cancelAutoMove: true, //passive: true, type:"",
     events: [
-        {type: "DLSB_Spellweaver_Spellfletching", trigger: "playerCast"},
+        {type: "DLSB_Spellweaver_Spellfletching", trigger: "playerCast", tags: ["arrowreplace"],},// power: 2, aoe: 1.5, time: 3, energyCost: .03, damage: "fire"},
+		{type: "ExclusiveTag", trigger: "toggleSpell", tags: ["arrow"],},
     ],
-    learnFlags: ["DLSB_Nightblade", "DLSB_ArcaneArchery"],     // Set a flag when you learn this spell, probably more performant than checking if you have the spell.
+    //learnFlags: ["DLSB_Nightblade", "DLSB_ArcaneArchery"],     // Set a flag when you learn this spell, probably more performant than checking if you have the spell.
 }
 
 
@@ -411,14 +413,28 @@ let DLSB_Spellblade_HexedBlade = {
 }
 
 KDAddEvent(KDEventMapSpell, "duringCrit", "DLSB_HexedBlade", (e, spell, data) => {
-    // console.log("Knowledge - During Crit:")
-    // console.log(data)
-    if (data.faction == "Player"
-        // Buff that we are consuming has the correct tag
-        && KinkyDungeonPlayerBuffs[KDGameData.DollLia.Spellblade.spellweaver[0]]?.DLSB_Spellweaver_SpellTag == "knowledge"
-        // Is a weapon attack made with Spellweaver
-        && (data.weapon || data.spell?.name == "DLSB_Spellweaver")
-        && !data.customCrit
+    //console.log("Knowledge - During Crit:")
+    //console.log(data)
+    // This conditional got a little brutal.
+    if ((
+            data.faction == "Player"
+            // Buff that we are consuming has the correct tag
+            && KinkyDungeonPlayerBuffs[KDGameData.DollLia.Spellblade.spellweaver[0]]?.DLSB_Spellweaver_SpellTag == "knowledge"
+            // Is a weapon attack made with Spellweaver
+            && (data.weapon || data.spell?.name == "DLSB_Spellweaver")
+            && !data.customCrit
+        ) || (
+            // Identify Arcane Archery here
+            data.faction == "Player"
+            && (
+                // Crit is the arrow itself
+                (data?.bullet && data.bullet?.bullet && data.bullet.bullet?.DLSB_SpellweaverBuff && data.bullet.bullet.DLSB_SpellweaverBuff.DLSB_Spellweaver_SpellTag == "knowledge")
+                ||
+                // Crit is the spellweaver damage tied to the arrow
+                (data.spell && data.spell.name == "DLSB_Spellweaver" && data.spell.DLSB_SpellweaverBuff.DLSB_Spellweaver_SpellTag == "knowledge")
+            )
+
+        )
     ){
         // Make it super crit.
         data.crit *= 1.5;
@@ -699,8 +715,6 @@ let DLSB_CHAOSWEAVER_POWER_BIND             = 2
 let DLSB_CHAOSWEAVER_POWER_BINDAMT          = 3
 let DLSB_CHAOSWEAVER_HEXED_POWER_BIND       = 2.5
 let DLSB_CHAOSWEAVER_HEXED_POWER_BINDAMT    = 4
-// Other
-let DLSB_ARCANEARCHERY_PENALTY              = 0.66
 
 let DLSB_Checked_Tags = ["fire", "ice", "earth", "electric", "air", "water", "latex", "latex_solid", "summon", "physics", "metal", "leather", "rope", "knowledge", "stealth", "light", "shadow"]//, "telekinesis"]
 let DLSB_Chaos_Tags = ["e_asylum","e_magicbelt","e_zombieorb", "e_ropemithril", "e_ropecelestial", "e_rope_vine", "e_rope_magic", "e_wrapblessed", "e_rubberbullet", "e_shadow", "e_crystal", "e_cables", "e_hairpin"]
@@ -1982,7 +1996,7 @@ KinkyDungeonLearnableSpells[2][1].push("DLSB_Preparation");
 // Col 2 - Misc
 KinkyDungeonLearnableSpells[2][2].push("DLSB_ArcaneSynergy");
 KinkyDungeonLearnableSpells[2][2].push("DLSB_Mageblade");
-KinkyDungeonLearnableSpells[2][2].push("DLSB_Nightblade");         // Not sure if balanced.
+KinkyDungeonLearnableSpells[2][2].push("DLSB_Spellfletching");         // Not sure if balanced.
 KinkyDungeonLearnableSpells[2][2].push("DLSB_HexedBlade");
 // Col 3 - Upgrades
 KinkyDungeonLearnableSpells[2][3].push("DLSB_SpellweaverQueue");
