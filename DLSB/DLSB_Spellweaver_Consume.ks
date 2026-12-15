@@ -13,27 +13,26 @@ KDAddEvent(KDEventMapSpell, "playerCast", "DLSB_Spellweaver_Spellfletching", (e,
     if (data.bulletfired && data.bulletfired.bullet?.spell?.tags?.some((t) => { return e.tags.includes(t); }) && KDGameData.AncientEnergyLevel > (e.energyCost || 0)
         && KDGameData.DollLia.Spellblade.spellweaver[0])        // Check for a Spellweaver buff
     {
-
-
-        //console.log(data)
-
-
         // TODO - Read the properties of the buff to generate a spell
         let fletchingSource = Object.assign({}, KinkyDungeonPlayerBuffs[KDGameData.DollLia.Spellblade.spellweaver[0]])
         // Consume the buff.
         KinkyDungeonExpireBuff(KinkyDungeonPlayerEntity, KDGameData.DollLia.Spellblade.spellweaver[0])
         KDGameData.DollLia.Spellblade.spellweaver.shift();
 
+        //console.log(data)
         //console.log(fletchingSource)
 
 
         let fletchedSpell = {
             // Needs configuring per spell
-            landsfx: "Lightning",
-            speed: 2.5,
-            name: "DLSP_ArrowSomething",
+            landsfx: "ArrowBolt",               // Might do a custom sound later.
+            name: "DLSB_Arrow_GENERIC",         // Eventually DLSP_Arrow + spellweaver's school
+            color: fletchingSource.aura,        // Use color from Spellweaver buff.
+            onhit:"",
+            //aoe: 1, 
             
-            tags: ["arrowspecial"], color: "#e7cf1a", sfx: "FireSpell", manacost: 0, noMiscast: true,
+            tags: ["arrowspecial"], 
+            sfx: "FireSpell", manacost: 0, noMiscast: true,
             components: [], level: 1, type:"bolt", projectileTargeting:true,
             faction: "Player",
             events: [
@@ -41,11 +40,14 @@ KDAddEvent(KDEventMapSpell, "playerCast", "DLSB_Spellweaver_Spellfletching", (e,
             ],
             noDirectDamage: true, delay: 0, range: 7.5, lifetime: 1,
 
-            onhit:"aoe", aoe: 1.5, 
+            // Damage is handled by the event, so don't do damage here.
             power:      0,//fletchingSource.power,
             damage:     fletchingSource.DLSB_Spellweaver_Type,
             crit:       fletchingSource.DLSB_Spellweaver_Crit,
 
+
+            // Think this is handled by the bullet itself. Need testing.
+            speed: 2.5,                         // Might make some faster. (Rubber Bullet)
 
 
             // playerEffect: {name: "HeatBlast", time: 1, damage: "fire", power: 4},
@@ -94,7 +96,7 @@ KDAddEvent(KDEventMapSpell, "playerCast", "DLSB_Spellweaver_Spellfletching", (e,
         // data.bulletfired.bullet.width = 3;
         // data.bulletfired.bullet.pierceEnemies = undefined;
         // data.bulletfired.bullet.piercing = undefined;
-        // data.bulletfired.bullet.bulletColor = 0xffaa44;
+        //data.bulletfired.bullet.bulletColor = fletchingSource.aura//0xffaa44;
         // data.bulletfired.bullet.bulletLight = 5;
         // data.bulletfired.bullet.hitColor = 0xffaa44;
         // data.bulletfired.bullet.hitLight = 5;
