@@ -20,14 +20,15 @@ KDAddEvent(KDEventMapSpell, "playerCast", "DLSB_Spellweaver_Spellfletching", (e,
         KDGameData.DollLia.Spellblade.spellweaver.shift();
 
         //console.log(data)
-        //console.log(fletchingSource)
+        console.log(fletchingSource)
 
 
         let fletchedSpell = {
             // Needs configuring per spell
-            landsfx: "ArrowBolt",               // Might do a custom sound later.
-            name: "DLSB_Arrow_GENERIC",         // Eventually DLSP_Arrow + spellweaver's school
-            color: fletchingSource.aura,        // Use color from Spellweaver buff.
+            landsfx: "ArrowBolt",                                               // Might do a custom sound later.
+            //name: "DLSB_Arrow_GENERIC",                                         // Eventually DLSP_Arrow + spellweaver's school
+            name: "DLSB_Arrow_" + fletchingSource.DLSB_Spellweaver_SpellTag,    // Controls the loaded sprite
+            color: fletchingSource.aura,                                        // Use color from Spellweaver buff.
             onhit:"",
             //aoe: 1, 
             
