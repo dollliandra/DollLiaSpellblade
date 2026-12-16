@@ -291,6 +291,7 @@ KDPerkStart["MC_DLSB_Spellblade"] = () => {
 let DLSB_Spellblade_OffHand = {name: "DLSB_SpellbladeOffhand", tags: ["utility", "defense", "offense"], school: "Special",
     prerequisite: "DLSB_Spellweaver", classSpecific: "DLSB_Spellblade", hideWithout: "DLSB_Spellweaver",
     hideLearned: true, hideWith: "FighterOffhand",
+    learnFlags: ["AnyOffhand"],
     events: [
         {trigger: "canOffhand", type: "DLSB_SpellbladeOffhand", delayedOrder: 1},
     ],
@@ -492,7 +493,7 @@ let DLSB_Spellblade_SpellweaverQueue = {
 // Enables bound combat with Spellweaver charges.
 /////////////////////////////////////////////////
 let DLSB_Spellblade_Mageblade = {
-    name: "DLSB_Mageblade", tags: ["utility", "defense", "offense"], quick: true, school: "Special", prerequisite: "DLSB_Spellweaver", classSpecific: "DLSB_Spellblade", hideWithout: "DLSB_Spellweaver",
+    name: "DLSB_Mageblade", tags: ["utility", "defense", "offense"], quick: true, school: "Special", prerequisite: "DLSB_Spellweaver", classSpecific: "DLSB_Spellblade",
     manacost: 0, components: [], level:1, spellPointCost: 1, type:"passive", defaultOff: true,
     mixedPassive: true,
     autoLearn: ["DLSB_Mageblade_Invis"],
@@ -505,12 +506,19 @@ let DLSB_Spellblade_Mageblade = {
         {type: "DLSB_Mageblade", trigger: "toggleSpell", },
     ],
     onhit:"", time:25, power: 0, range: 1.5, size: 1, damage: "",
+
+    hideWithout: "DLSB_Mageblade_Invis",    // Now hidden until you get the unlock below.
 }
 
 // Invisible passive that handles tracking attackCost event
 let DLSB_Spellblade_Mageblade_Invis = {
     name: "DLSB_Mageblade_Invis", manacost: 0, components: [], level:1, passive: true, type:"", onhit:"", time: 0, delay: 0, range: 0, lifetime: 0, power: 0, damage: "inert",
-    hideLearned: true, hideWithout: "DLSB_Mageblade",
+    
+    tags: ["utility", "defense", "offense"],
+    school: "Special", prerequisite: "DLSB_Spellweaver", classSpecific: "DLSB_Spellblade",
+    
+    hideLearned: true, hideWithout: "DLSB_Spellweaver",
+    autoLearn: ["DLSB_Mageblade"],
     events: [
         {type: "DLSB_Mageblade_Invis", trigger: "attackCost", power: 0.3, mult: 0.01},
     ]
@@ -530,7 +538,7 @@ KDAddEvent(KDEventMapSpell, "toggleSpell", "DLSB_Mageblade", (_e, spell, data) =
     if (data.spell?.name == spell?.name) {
         KinkyDungeonSpellChoicesToggle[data.index] = false;
 
-        KDGameData.InventoryAction = "DLSB_BindWeapon";
+        KDGameData.InventoryAction = "DLSB_BindWeapon_Legacy";
         KDShowInventory(null);
         KinkyDungeonCurrentFilter = Weapon;
         KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/Rope1.ogg");
@@ -567,12 +575,121 @@ KDAddEvent(KDEventMapSpell, "calcDamage", "DLSB_Mageblade", (_e, _spell, data) =
     }
 });
 
+
+function Inv_IsBoundWeapon(weapon){
+    return (weapon.name == KDGameData.DollLia.Spellblade.boundWeapon) && KinkyDungeonInventoryGet(KDGameData.DollLia.Spellblade.boundWeapon);
+}
+
+// Update the default inventory options to include Bound Weapon.
+let KDInvDefault = KDInventoryActionsDefault.weapon;
+KDInventoryActionsDefault.weapon = (item) => {
+    let ret = KDInvDefault(item)
+    if(KDHasSpell("DLSB_Mageblade")){
+        // Show Unbind Weapon if looking at bound weapon.
+        if(Inv_IsBoundWeapon(item) && KDGameData.InventoryAction != "DLSB_BindWeapon_Legacy"){
+            ret.push("DLSB_UnbindWeapon")
+        // Don't dupe the Bind Weapon if we use the old way to access it
+        }else if(KDGameData.InventoryAction != "DLSB_BindWeapon_Legacy"){
+            ret.push("DLSB_BindWeapon")
+        }
+    }
+    return ret;
+}
+
 // Inventory Action
 KDInventoryAction["DLSB_BindWeapon"] = {
     icon: (_player, _item) => {
         return "InventoryAction/DLSB_BindWeapon";
     },
+    doubleSize: true,
     valid: (player, item) => {
+        if (!(item?.type == Weapon && !KDWeapon(item)?.noHands && !KDWeapon(item)?.unarmed)) return false;
+        if (KDInventoryActionContainer(player)) return false;
+        return item.name != KDGameData.DollLia.Spellblade.boundWeapon;
+    },
+    label:  (_player, _item) => {
+        // if (KDGameData.DollLia.Spellblade.boundWeapon && KinkyDungeonInventoryGet(KDGameData.DollLia.Spellblade.boundWeapon))
+        //     return KDGetItemNameString(KDGameData.DollLia.Spellblade.boundWeapon);
+        return "";
+    },
+    itemlabel:  (_player, item) => {
+        if (KDGameData.DollLia.Spellblade.boundWeapon == item.name)
+            return TextGet("KDBindWeapon");
+        return "";
+    },
+    /** Happens when you click the button */
+    click: (_player, item) => {
+
+        KDGameData.DollLia.Spellblade.boundWeapon = item.name;
+        KinkyDungeonAdvanceTime(1, true, true);
+        KDStunTurns(4, true);
+
+        KinkyDungeonDrawState = "Game";
+        KDResetAlternateInventoryRender();
+        KDRefreshCharacter.set(KinkyDungeonPlayer, true);
+        KinkyDungeonDressPlayer();
+        KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/Rope4.ogg");
+    },
+    /** Return true to cancel it */
+    cancel: (_player, delta) => {
+        if (delta > 0) {
+            if (KinkyDungeonLastTurnAction != "Wait") {
+                return true;
+            }
+        }
+        return false;
+    },
+}
+
+// Inventory Action
+KDInventoryAction["DLSB_UnbindWeapon"] = {
+    icon: (_player, _item) => {
+        return "InventoryAction/DLSB_UnbindWeapon";
+    },
+    doubleSize: true,
+    valid: (player, item) => {
+        return Inv_IsBoundWeapon(item);
+    },
+    label:  (_player, _item) => {
+        // if (KDGameData.DollLia.Spellblade.boundWeapon && KinkyDungeonInventoryGet(KDGameData.DollLia.Spellblade.boundWeapon))
+        //     return KDGetItemNameString(KDGameData.DollLia.Spellblade.boundWeapon);
+        return "";
+    },
+    itemlabel:  (_player, item) => {
+        if (KDGameData.DollLia.Spellblade.boundWeapon == item.name)
+            return TextGet("KDBindWeapon");
+        return "";
+    },
+    /** Happens when you click the button */
+    click: (_player, item) => {
+        KDGameData.DollLia.Spellblade.boundWeapon = undefined;
+        KDRefreshCharacter.set(KinkyDungeonPlayer, true);
+		KinkyDungeonDressPlayer();
+        KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/Cut.ogg");
+    },
+    /** Return true to cancel it */
+    cancel: (_player, delta) => {
+        if (delta > 0) {
+            if (KinkyDungeonLastTurnAction != "Wait") {
+                return true;
+            }
+        }
+        return false;
+    },
+}
+
+
+
+
+// Inventory Action - Old Version for use with Toggled Spell
+KDInventoryAction["DLSB_BindWeapon_Legacy"] = {
+    icon: (_player, _item) => {
+        return Inv_IsBoundWeapon(_item) ? "InventoryAction/DLSB_UnbindWeapon" : "InventoryAction/DLSB_BindWeapon"
+    },
+    doubleSize: true,
+    valid: (player, item) => {
+        if(Inv_IsBoundWeapon(item)){return true;}     // Remove binding
+
         if (!(item?.type == Weapon && !KDWeapon(item)?.noHands && !KDWeapon(item)?.unarmed)) return false;
         if (KDInventoryActionContainer(player)) return false;
         return item.name != KDGameData.DollLia.Spellblade.boundWeapon;//KDGameData.AttachedWep;
@@ -589,9 +706,16 @@ KDInventoryAction["DLSB_BindWeapon"] = {
     },
     /** Happens when you click the button */
     click: (_player, item) => {
-        KDGameData.DollLia.Spellblade.boundWeapon = item.name;
-        KinkyDungeonAdvanceTime(1, true, true);
-        KDStunTurns(4, true);
+
+
+        if(Inv_IsBoundWeapon(item)){
+            KDGameData.DollLia.Spellblade.boundWeapon = undefined;
+        }else{
+            KDGameData.DollLia.Spellblade.boundWeapon = item.name;
+            KinkyDungeonAdvanceTime(1, true, true);
+            KDStunTurns(4, true);
+        }
+
         KinkyDungeonDrawState = "Game";
         KDResetAlternateInventoryRender();
         KDRefreshCharacter.set(KinkyDungeonPlayer, true);
@@ -2067,6 +2191,7 @@ KinkyDungeonLearnableSpells[2][1].push("DLSB_Preparation");
 // Col 2 - Misc
 KinkyDungeonLearnableSpells[2][2].push("DLSB_ArcaneSynergy");
 KinkyDungeonLearnableSpells[2][2].push("DLSB_Mageblade");
+KinkyDungeonLearnableSpells[2][2].push("DLSB_Mageblade_Invis");
 KinkyDungeonLearnableSpells[2][2].push("DLSB_Spellfletching");         // Not sure if balanced.
 KinkyDungeonLearnableSpells[2][2].push("DLSB_HexedBlade");
 // Col 3 - Upgrades

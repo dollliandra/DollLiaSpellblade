@@ -165,10 +165,22 @@ KinkyDungeonSpellDescriptionDLSB_Blademistress,"Your mastery of blades gives you
 KinkyDungeonSpellDLSB_Spellfletching,"Spellfletching"
 KinkyDungeonSpellDescriptionDLSB_Spellfletching,"You can perform Spellblade actions with bows and crossbows.|---|When enabled: Enchant your arrows and bolts with Spellweaver. The enchantment is 33% weaker when applied this way.|> Cannot be used at the same time as other arrow spells such as Fire Arrows."
 
-KinkyDungeonSpellDLSB_Mageblade,"Bound Weapon"
+KinkyDungeonSpellDLSB_Mageblade,"Bind Weapon"
 KinkyDungeonSpellDescriptionDLSB_Mageblade,"Ritualistically bind yourself to a weapon over 5 turns, empowering it:|> The weapon's stamina cost is reduced by 1% per 10 Max MP, up to a max of 30%.|> The weapon can be wielded without arms while you have a Spellweaver charge, but with reduced accuracy."
-KDInventoryActionDLSB_BindWeapon,Bind to this Weapon
+
+KinkyDungeonSpellDLSB_Mageblade_Invis,"Bound Weapon"
+KinkyDungeonSpellDescriptionDLSB_Mageblade_Invis,"Unlocks the ability to ritualistically bind yourself to a weapon from your inventory over 5 turns:|> The weapon's stamina cost is reduced by 1% per 10 Max MP, up to a max of 30%.|> The weapon can be wielded without arms while you have a Spellweaver charge, but with reduced accuracy."
+
+KDInventoryActionDLSB_BindWeapon_Legacy,Bind Weapon
+KDInventoryActionInfo_DLSB_BindWeapon_Legacy,Select an item to bind to
 KDBindWeapon,Bound Weapon
+
+
+KDInventoryActionDLSB_BindWeapon,Bind Weapon
+KDInventoryActionInfo_DLSB_BindWeapon,Select an item to bind to
+KDInventoryActionDLSB_UnbindWeapon,Unbind Weapon
+KDInventoryActionInfo_DLSB_BindWeapon,Select an item to bind to
+
 
 KDDLSB_FlecheFail_NoTarget,You need to target an enemy.
 KDDLSB_FlecheFail_NoWeapon,You need to have a weapon equipped.

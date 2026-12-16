@@ -12,8 +12,12 @@ Version 0.60:
 - BUFF: Invisibility Hexweaver: Now deals 20 damage, tripled against unaware targets, making it the highest damage spellweaver.
 - BUFF: Displacement now has a maximum backflip range of 3, up from 2. Should make it actually disengage you from melee enemies more often.
 
+- CHANGE: Bound Weapon now functions from the inventory like Dual Wield. You can still use the old system too.
+
 - NERF: Spellblade starts with the Spindle, a slightly weaker Foil, but with higher base damage.
 - NERF: You cannot use 2H/Heavy/Massive/Colossal weapons with Spellweaver. You cannot use Bows either, unless you have Spellfletching.
+
+- BUGFIX: Off-hand inventory action shows when you learn Spellblade's Off-Hand, like all other classes.
 
 - CROSSMOD: Freezing Point (DollLia's Toy Box) requires a frozen blade to perform Blade Twirl.
 - CROSSMOD: Whips (DollLia's Toy Box) don't erroneously give you a Earth Spellweaver for swinging them.

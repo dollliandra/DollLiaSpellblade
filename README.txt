@@ -1,5 +1,5 @@
         ^
- _______|\       KD - Spellblade Class v0.60
+        |\       KD - Spellblade Class v0.60
 [///////| >====================----------
         |/               ~By Doll.Lia
         V
@@ -37,6 +37,8 @@ Tips & Tricks:
 
 KDTestSpellHits() - If another mod overrides this function, disable this feature in the MCM.
 
+KDInventoryActionsDefault.weapon() - This mod wraps this function to add extra inventory options to the weapon menu.
+
 
 
 #=========================================#
@@ -45,9 +47,8 @@ KDTestSpellHits() - If another mod overrides this function, disable this feature
 #=========================================#
 
 
-#================================#
-#          Doll.Lia              #
-#================================#
+
+### Doll.Lia ###
 
 1.) Spritework
 * Most sprites are made using the default Aseprite palette Rosy-42.
