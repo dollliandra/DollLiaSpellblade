@@ -1849,6 +1849,9 @@ KDAddEvent(KDEventMapSpell, "blockPlayerSpell", "DLSB_BladeTwirl_Invis", (e, spe
 
         // Apply the buff
         DLSB_Spellweaver_BuffType(null, spellTag)
+        if(DLSB_Chaos_Tags.includes(spellTag)){
+            KinkyDungeonSetFlag("DLSB_UnlockChaotic", -1);
+        }
 
         // If the player has the spell, reequip their old weapon.
         if (KDHasSpell("DLSB_Mageblade") && KinkyDungeonPlayerWeapon != KDGameData.PlayerWeaponLastEquipped && KinkyDungeonInventoryGet(KDGameData.PlayerWeaponLastEquipped)) {
@@ -1980,6 +1983,7 @@ KDAddEvent(KDEventMapSpell, "toggleSpell", "DLSB_Preparation", (e, spell, data) 
                     if(KDRandom() < (KDModSettings["DLSBMCM"]["DLSBMCM_Prep_ChaosChance"] / 100)){
                         DLSB_Spellweaver_BuffType(null, "chaos", DLSB_SPELLWEAVER_BUFFDUR - ((itr == 0) ? 1 : 0))
                         chaosHit = true;
+                        KinkyDungeonSetFlag("DLSB_UnlockChaotic", -1);
                     }else{
                         DLSB_Spellweaver_BuffType(null, "random", DLSB_SPELLWEAVER_BUFFDUR - ((itr == 0) ? 1 : 0))
                     }
@@ -2071,6 +2075,26 @@ KDPlayerTitles["DLSB_ClassSpellblade"] = {
     "icon": "None",
 };
 
+// Chaotic - Generate a weird Spellweaver charge.
+KDPlayerTitles["DLSB_Chaotic"] = {
+    "unlockCondition": () => {
+        return (KinkyDungeonFlags.get("DLSB_UnlockChaotic") != undefined);
+    },
+    "priority": 1,
+    "color": "#e221af", 
+    "titleActive": () => {
+        return false;
+    },
+    "titleActivate": () => {
+        return false;
+    },
+    "titleDeactivate": () => {
+        return false;
+    },
+    "category": "DLSB_PlayerTitles",
+    "icon": "None",
+}
+
 // Mistress of Foils - Obtain ALL Thrusting Swords
 KDPlayerTitles["DLSB_ThrustingSwordsCollector"] = {
     "unlockCondition": () => {
@@ -2105,6 +2129,27 @@ KDPlayerTitles["DLSB_ThrustingSwordsCollector"] = {
     "icon": "None",
 }
 
+// Mastery of Spellblade
+KDPlayerTitles["DLSB_SpellbladeMastery"] = {
+    "unlockCondition": () => {
+            let reqspells = KDUpdateSpellMasteryReqs("DLSB_Spellweaver")
+            return (reqspells.every((sp) => KinkyDungeonSpells.map((t) => t.name).includes(sp))) // Checks if we have every single spell above
+        },
+    "priority": 2,
+    "color": "#ffd900", 
+    "titleActive": () => {
+        return false;
+    },
+    "titleActivate": () => {
+        return false;
+    },
+    "titleDeactivate": () => {
+        return false;
+    },
+    "category": "DLSB_PlayerTitles",
+    "icon": "None",
+}
+
 // Red Mage - Displacement into bad.
 KDPlayerTitles["DLSB_RedMage"] = {
     "unlockCondition": () => {
@@ -2124,4 +2169,5 @@ KDPlayerTitles["DLSB_RedMage"] = {
     "category": "DLSB_PlayerTitles",
     "icon": "None",
 }
+
 KDPlayerTitlesRefreshCategories()

@@ -205,9 +205,13 @@ KDPlayerTitleDesc_DLSB_ThrustingSwordsCollector_DEFAULT,Unlocked by obtaining ev
 KDPlayerTitleDesc_DLSB_ThrustingSwordsCollector_Crossmod_DLSE,Unlocked by obtaining every thrusting sword:|- Spindle|- Foil|- Rapier|Including DollLia's Toy Box:|- Magic Épée|- Estoc|- Fractured Vessel|- Broken Rapier
 
 KDPlayerTitle_DLSB_RedMage,Red Mage
-KDPlayerTitleDesc_DLSB_RedMage,"Unlocked by 'accidentally' using Displacement to launch yourself into trapped bondage furniture.| |Requires the perk 'Nowhere is Safe'."
+KDPlayerTitleDesc_DLSB_RedMage,"Unlocked by "accidentally" using Displacement to launch yourself into trapped bondage furniture.| |Requires the perk "Nowhere is Safe.""
 
+KDPlayerTitle_DLSB_SpellbladeMastery,Duelist
+KDPlayerTitleDesc_DLSB_SpellbladeMastery,"Unlocked by learning every Spellblade technique and upgrade."
 
+KDPlayerTitle_DLSB_Chaotic,Chaotic
+KDPlayerTitleDesc_DLSB_Chaotic,"Unlocked by obtaining any Spellweaver charge that you're not supposed to have."
 
 
 KinkyDungeonInventoryItemDLSP_Spindle,Spindle
