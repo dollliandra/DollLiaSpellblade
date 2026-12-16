@@ -11,6 +11,7 @@
 This mod adds the Spellblade class to Kinky Dungeon.
 > Starts with 125 MP, 125 SP, and Vault.
 > Starts with Spellweaver, empowering your next melee attack after casting a spell.
+> Like Wizard, your first purchase of a spell school is free.
 
 Features custom spritework drawn by Doll.Lia.
 
@@ -22,8 +23,12 @@ Features custom spritework drawn by Doll.Lia.
 Mod Configuration Menu is included.
  > Has some important toggles if you ever run into mod conflicts.
 
+
  Player Titles are included.
 
+
+Tips & Tricks:
+ > Fleche and Displacement have SP costs based on your Sprint cost. These are reduced when you learn the upgrade "Athlete".
 
 
 #========================================#
@@ -31,7 +36,6 @@ Mod Configuration Menu is included.
 #========================================#
 
 KDTestSpellHits() - If another mod overrides this function, disable this feature in the MCM.
-
 
 
 

@@ -8,7 +8,7 @@ The mod adds a new class to the game called the Spellblade, inspired by various 
 ## Mod Features
 
 This mod adds the Spellblade class to the list of classes when creating a character. It is also available as a multiclass option.
-* You start with 125 MP and SP, plus the upgrade Vault.
+* You start with 125 MP and SP, plus the spell Flèche.
 * Starting Weapon - Foil
 
 ### Core Feature - Spellweaver

@@ -1,24 +1,25 @@
 Version 0.60:
 ======================
-- NEW: Spindle - Based off of a Turkish drop spindle, it pokes slightly worse than a Foil, but with better base damage.
+- NEW: Spindle - Based off of a Turkish drop spindle, it pokes slightly worse than a Foil, but has higher base damage.
 - NEW: Spellfletching - This upgrade lets you enchant your arrows with Spellweaver charges. Each arrow has a unique sprite by DOLL-14.
 - NEW: Blademistress:
  > Adds raw Spellweaver damage to large weapons, and enables using Spellblade actions with them.
  > Spellweaver uses the crit mod of your non-heavy weapon if it's greater than 130%.
+- NEW: Player Titles - Gain them for trying out Spellblade, collecting all thrusting swords, and other tasks.
 
-- BUFF: Spellblade now starts with an extra Spell Point.
-- BUFF: Hexed Blade requires Arcane Synergy, but costs 1 less SP.
+- BUFF: Spellblade can purchase its first Spell Tree for free, same as Wizard.
+- BUFF: Hexed Blade requires Arcane Synergy, but costs 1 less SP. (Down from 2)
 - BUFF: Invisibility Hexweaver: Now deals 20 damage, tripled against unaware targets, making it the highest damage spellweaver.
+- BUFF: Displacement now has a maximum backflip range of 3, up from 2. Should make it actually disengage you from melee enemies more often.
 
 - NERF: Spellblade starts with the Spindle, a slightly weaker Foil, but with higher base damage.
-- NERF: You cannot use 2H/Heavy/Massive/Colossal weapons with Spellweaver.
+- NERF: You cannot use 2H/Heavy/Massive/Colossal weapons with Spellweaver. You cannot use Bows either, unless you have Spellfletching.
 
 - CROSSMOD: Freezing Point (DollLia's Toy Box) requires a frozen blade to perform Blade Twirl.
 - CROSSMOD: Whips (DollLia's Toy Box) don't erroneously give you a Earth Spellweaver for swinging them.
 - CROSSMOD: A player title checks for thrusting swords from DollLia's Toy Box if it's installed.
 
 - Reorganized the Spellblade's spell list.
-- Player titles are live! Gain them for trying out Spellblade, collecting all thrusting swords, and other tasks.
 - Blade Twirl with Freezing Point (DollLia's Toy Box Mod) now fails if the weapon has no blade.
 - Blademistress recognizes the Colossal tag of weapons from DollLia's Toy Box.
 

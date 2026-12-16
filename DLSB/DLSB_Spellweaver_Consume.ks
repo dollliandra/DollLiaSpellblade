@@ -128,6 +128,9 @@ KDEventMapSpell.playerAttack["DLSB_Spellweaver"] = (e, spell, data) => {
         (!data.bullet || e.bullet
         || (data?.bullet && data.bullet.bullet?.name == "SagittaBolt") //|| arcaneArchery
         )
+        // 2.) NOT a Bow
+        && !(KinkyDungeonPlayerDamage.tags && KinkyDungeonPlayerDamage.tags.includes("bow"))
+
         // 3.) General Stuff
         && !data.miss && !data.disarm && data.targetX && data.targetY && data.enemy && KDHostile(data.enemy)
         // Require the use of a weapon, OR Brawler perk, OR it's an arcane arrow.

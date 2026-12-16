@@ -255,7 +255,7 @@ KDClassStart["DLSB_Spellblade"] = () => {
     KDGameData.StatMaxBonus.MP += 2.5;
 
     // Starting Supplies
-    KinkyDungeonSpellPoints = 4;
+    KinkyDungeonSpellPoints = 3;
     KDAddConsumable("RedKey", 1);
     KDAddConsumable("Pick", 1);
     KinkyDungeonGold = 100;
@@ -295,7 +295,7 @@ let DLSB_Spellblade_OffHand = {name: "DLSB_SpellbladeOffhand", tags: ["utility",
         {trigger: "canOffhand", type: "DLSB_SpellbladeOffhand", delayedOrder: 1},
     ],
     manacost: 0, components: [], level:1, spellPointCost: 1, type:"", passive: true, autoLearn: ["Offhand"],
-    onhit:"", time:25, power: 0, range: 1.5, size: 1, damage: ""
+    onhit:"", time:25, power: 0, range: 1.5, size: 1, damage: "",
 }
 // Offhand event
 KDEventMapSpell.canOffhand["DLSB_SpellbladeOffhand"]  = (_e, _spell, data) => {
@@ -627,7 +627,9 @@ let DLSB_Spellblade_CorePassive = {name: "DLSB_Spellweaver", tags: ["utility"], 
 
         // Event to handle Fleche. It can go here, it's FINE:tm:
         {type: "DLSB_Spellweaver", trigger: "beforePlayerAttack"},
-    ]
+    ],
+    // First spell tree is free.
+    decreaseCost: true,
 }
 
 
@@ -1304,8 +1306,34 @@ let TestSpellblade = (spell) => {
         else{KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_NoWeapon"), KDBaseRed, 1, true);}
         return "Fail";
     }
+
+    // 2.) Cannot perform actions with a bow by default.
+    let weaponIsBow = false;
+    if(KinkyDungeonPlayerDamage?.tags && KinkyDungeonPlayerDamage.tags.includes("bow")){
+
+        if(!KDHasSpell("DLSB_Spellfletching") ){
+            KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_InvalidWeapon_Bow"), KDBaseRed, 1, true);
+            weaponIsBow = true;
+            // Tutorialize it to the player.
+            if (!KinkyDungeonFlags.get("tut_DLSB_BowFail")) {
+                KinkyDungeonSendTextMessage(10, TextGet("KDTut_FlecheFail_Bow"), KDTutorialColor, 10);
+                KinkyDungeonSetFlag("tut_DLSB_BowFail", -1);
+            }
+            return "Fail";
+        }
+    }
+
+    // 2.) Cannot perform specifically Fleche with a bow.
+    // if(KinkyDungeonPlayerDamage?.tags && KinkyDungeonPlayerDamage.tags.includes("bow")){
+    //     if(spell.name == "DLSB_Fleche"){
+    //         KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_FlecheBow"), KDBaseRed, 1, true);
+    //         return "Fail";
+    //     }
+    // }
+
+
     // Test invalid weapon types if you don't have the upgrade.
-    if(!KinkyDungeonFlags.get("DLSB_Blademistress")){
+    if(!KinkyDungeonFlags.get("DLSB_Blademistress") && !weaponIsBow){
         // Weapon cannot be colossal
         if(KinkyDungeonPlayerDamage.tags && KinkyDungeonPlayerDamage.tags.includes("DLSE_Colossal")){
             KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_InvalidWeapon_Colossal"), KDBaseRed, 1, true);
@@ -1328,8 +1356,10 @@ let TestSpellblade = (spell) => {
         }
     }
     // Need legs to cast.
+    // NOTE - These never happen anymore - component checks prevent it.
     if(KinkyDungeoCheckComponents({components: ["Legs"]}).failed.length > 0){
-        KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_NoLegs"), KDBaseRed, 1, true);
+        if(spell.name == "DLSB_Fleche")             {KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_NoLegs"), KDBaseRed, 1, true);}
+        else if(spell.name == "DLSB_Displacement")  {KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_DisplacementFail_NoLegs"), KDBaseRed, 1, true);}
         return "Fail";
     }
     if(spell.requireSpellweaver && !KDGameData.DollLia.Spellblade?.spellweaver[0]){
@@ -1442,6 +1472,7 @@ KinkyDungeonSpellSpecials["DLSB_Fleche"] = (spell, _data, targetX, targetY, _tX,
 //#region Displacement
 // SpellSpecial for Displacement
 // Make a weapon attack at a target, then move up to two spaces away.
+const DISPLACEMENT_DIST = 3;
 KinkyDungeonSpellSpecials["DLSB_Displacement"] = (spell, _data, targetX, targetY, _tX, _tY, entity, _enemy, _moveDirection, _bullet, _miscast, _faction, _cast, _selfCast) => {
     // Test most things.
     if(TestSpellblade(spell) == "Fail") return "Fail";
@@ -1465,21 +1496,20 @@ KinkyDungeonSpellSpecials["DLSB_Displacement"] = (spell, _data, targetX, targetY
             let backflip_x = null
             let backflip_y = null
 
-            // Check full backflip dist AND clear line to it.
-            if(KinkyDungeonNoEnemy(entity.x + 2 * delta_x, entity.y + 2 * delta_y) && KDIsMovable(entity.x + 2 * delta_x, entity.y + 2 * delta_y)){
-                backflip_x = entity.x + 2 * delta_x;
-                backflip_y = entity.y + 2 * delta_y;
-                // Check clear line
-                if (KinkyDungeonCheckPath(entity.x, entity.y, backflip_x, backflip_y, false, false)) {
+
+            // Incrementally find the furthest place you can backflip to.
+            for(let itr = 1; itr < (DISPLACEMENT_DIST + 1); itr++){
+
+                if(
+                    KinkyDungeonNoEnemy(entity.x + itr * delta_x, entity.y + itr * delta_y)                                         // Nobody in the way
+                    && KDIsMovable(entity.x + itr * delta_x, entity.y + itr * delta_y)                                              // Nothing in the way
+                    && KinkyDungeonCheckPath(entity.x, entity.y, entity.x + itr * delta_x, entity.y + itr * delta_y, false, false)  // Can actually move there.
+                ){
+                    backflip_x = entity.x + itr * delta_x;
+                    backflip_y = entity.y + itr * delta_y;
                     space = true;
                 }
-            }
 
-            // Check half backflip dist if the above fails.
-            if(!space && KinkyDungeonNoEnemy(entity.x + delta_x, entity.y + delta_y) && KDIsMovable(entity.x + delta_x, entity.y + delta_y)){
-                backflip_x = entity.x + delta_x;
-                backflip_y = entity.y + delta_y;
-                space = true;
             }
 
             // Display error if neither is movable, and do nothing.
