@@ -1,10 +1,52 @@
-Version 0.56:
-===============
+Version 0.60:
+======================
+- NEW: Spindle - Based off of a Turkish drop spindle, it pokes slightly worse than a Foil, but with better base damage.
+- NEW: Spellfletching - This upgrade lets you enchant your arrows with Spellweaver charges. Each arrow has a unique sprite by DOLL-14.
+- NEW: Blademistress:
+ > Adds raw Spellweaver damage to large weapons, and enables using Spellblade actions with them.
+ > Spellweaver uses the crit mod of your non-heavy weapon if it's greater than 130%.
+
 - BUFF: Spellblade now starts with an extra Spell Point.
 - BUFF: Hexed Blade requires Arcane Synergy, but costs 1 less SP.
 - BUFF: Invisibility Hexweaver: Now deals 20 damage, tripled against unaware targets, making it the highest damage spellweaver.
 
+- NERF: Spellblade starts with the Spindle, a slightly weaker Foil, but with higher base damage.
+- NERF: You cannot use 2H/Heavy/Massive/Colossal weapons with Spellweaver.
+
+- CROSSMOD: Freezing Point (DollLia's Toy Box) requires a frozen blade to perform Blade Twirl.
+- CROSSMOD: Whips (DollLia's Toy Box) don't erroneously give you a Earth Spellweaver for swinging them.
+- CROSSMOD: A player title checks for thrusting swords from DollLia's Toy Box if it's installed.
+
 - Reorganized the Spellblade's spell list.
-- Player titles are live!
+- Player titles are live! Gain them for trying out Spellblade, collecting all thrusting swords, and other tasks.
 - Blade Twirl with Freezing Point (DollLia's Toy Box Mod) now fails if the weapon has no blade.
 - Blademistress recognizes the Colossal tag of weapons from DollLia's Toy Box.
+
+
+v0.54:
+======================
+* LOAD EXISTING SAVE - You will be refunded +1 SP from Fleche, and Vault is removed if you never bought Dodge 1.
+* BALANCE PATCH - Fleche requires Spellweaver to use.  After dash-stabbing my way through several levels with a Dagger, this nerf had to happen at a minimum.
+* Added this Changelog!
+* Spellblade starts the game with Fleche.
+* Fleche sprite update.
+* Fleche & Displacement show SP/SWVR costs and leg components status. Cost shows 999 if you cannot sprint.
+* Fleche & Displacement apply full Thrusting Sword damage.
+* Fleche & Displacement now require slow level < 2, or < 3 if you have Deft Footwork.
+* Fleche cannot be used to dash through barricades and turrets.
+* Fleche loses 1 range if you are slowed.
+
+v0.53:
+======================
+* BUGFIX - Using the ranged attack of Spears no longer cause a crash log on Spellblade.
+
+v0.52:
+======================
+* BUGFIX - MCM menu text is now functional on Stable.
+* BUGFIX - Blade Twirl is set correctly if you reboot the game with the KDTestSpellHits() override disabled.
+
+v0.51:
+======================
+* BUGFIX - Blade Twirl blocks projectiles consistently.
+* BUGFIX - Blade Twirl no longer blocks ground-targeted AoEs.
+* Mod Configuration Menu

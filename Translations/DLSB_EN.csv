@@ -193,10 +193,19 @@ KDDLSB_DisplacementSuccess,You stylishly backflip away from your target!
 
 
 
+
+KDPlayerTitleCategory_DLSB_PlayerTitles,Spellblade Class
+
 KDPlayerTitle_DLSB_ClassSpellblade,Spellblade
 KDPlayerTitleDesc_DLSB_ClassSpellblade,Unlocked by playing as the Spellblade class.
 
+KDPlayerTitle_DLSB_ThrustingSwordsCollector,Mistress of Foils
+KDPlayerTitleDesc_DLSB_ThrustingSwordsCollector,Unlocked by obtaining every thrusting sword:|- Spindle|- Foil|- Rapier
+KDPlayerTitleDesc_DLSB_ThrustingSwordsCollector_DEFAULT,Unlocked by obtaining every thrusting sword:|- Spindle|- Foil|- Rapier
+KDPlayerTitleDesc_DLSB_ThrustingSwordsCollector_Crossmod_DLSE,Unlocked by obtaining every thrusting sword:|- Spindle|- Foil|- Rapier|Including DollLia's Toy Box:|- Magic Épée|- Estoc|- Fractured Vessel|- Broken Rapier
 
+KDPlayerTitle_DLSB_RedMage,Red Mage
+KDPlayerTitleDesc_DLSB_RedMage,"Unlocked by 'accidentally' using Displacement to launch yourself into trapped bondage furniture.| |Requires the perk 'Nowhere is Safe'."
 
 
 

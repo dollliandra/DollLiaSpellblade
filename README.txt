@@ -1,5 +1,5 @@
         ^
- _______|\       KD - Spellblade Class v0.55
+ _______|\       KD - Spellblade Class v0.60
 [///////| >====================----------
         |/               ~By Doll.Lia
         V
@@ -22,6 +22,8 @@ Features custom spritework drawn by Doll.Lia.
 Mod Configuration Menu is included.
  > Has some important toggles if you ever run into mod conflicts.
 
+ Player Titles are included.
+
 
 
 #========================================#
@@ -29,39 +31,6 @@ Mod Configuration Menu is included.
 #========================================#
 
 KDTestSpellHits() - If another mod overrides this function, disable this feature in the MCM.
-
-
-
-
-#=========================================#
-#==             Changelog               ==#
-#=========================================#
-
-v0.54:
-* LOAD EXISTING SAVE - You will be refunded +1 SP from Fleche, and Vault is removed if you never bought Dodge 1.
-* BALANCE PATCH - Fleche requires Spellweaver to use.  After dash-stabbing my way through several levels with a Dagger, this nerf had to happen at a minimum.
-* Added this Changelog!
-* Spellblade starts the game with Fleche.
-* Fleche sprite update.
-* Fleche & Displacement show SP/SWVR costs and leg components status. Cost shows 999 if you cannot sprint.
-* Fleche & Displacement apply full Thrusting Sword damage.
-* Fleche & Displacement now require slow level < 2, or < 3 if you have Deft Footwork.
-* Fleche cannot be used to dash through barricades and turrets.
-* Fleche loses 1 range if you are slowed.
-
-v0.53:
-* BUGFIX - Using the ranged attack of Spears no longer cause a crash log on Spellblade.
-
-v0.52:
-* BUGFIX - MCM menu text is now functional on Stable.
-* BUGFIX - Blade Twirl is set correctly if you reboot the game with the KDTestSpellHits() override disabled.
-
-v0.51:
-* BUGFIX - Blade Twirl blocks projectiles consistently.
-* BUGFIX - Blade Twirl no longer blocks ground-targeted AoEs.
-* Mod Configuration Menu
-
-
 
 
 

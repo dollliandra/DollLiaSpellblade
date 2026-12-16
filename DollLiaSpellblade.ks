@@ -11,7 +11,7 @@
 // NOTE TO SELF:
 // Please remember to increment this when you update your own mod!
 // -Doll.Lia
-let DLSB_VER = 0.56
+let DLSB_VER = 0.6
 
 /**************************************************************
  * DLSB - Mod Configuration Menu
@@ -210,6 +210,14 @@ function DLSB_Init_SpellbladeSave(){
         }
     }
     console.log(KDGameData.DollLia.Spellblade)
+
+
+    // Configure Crossmod content.
+    if(KDGameData.DollLia?.ToyBox && KDModSettings["DLSEMCM"]["DLSEMCM_ThrustingSwords"]){
+        addTextKey("KDPlayerTitleDesc_DLSB_ThrustingSwordsCollector", TextGet("KDPlayerTitleDesc_DLSB_ThrustingSwordsCollector_Crossmod_DLSE"))
+    }else{
+        addTextKey("KDPlayerTitleDesc_DLSB_ThrustingSwordsCollector", TextGet("KDPlayerTitleDesc_DLSB_ThrustingSwordsCollector_DEFAULT"))
+    }
 }
 
 
@@ -1483,6 +1491,10 @@ KinkyDungeonSpellSpecials["DLSB_Displacement"] = (spell, _data, targetX, targetY
             if (space) {
                 if (_miscast) return "Miscast";
                 KinkyDungeonSetFlag("DLSB_PerformingFlecheDisplacement", 1);         // Set a flag for changing damage of Thrusting Swords
+
+                // Save a deep copy of the tile for a title check
+                let preTitleCheck = {prev: KDMapData.TrapsTriggered, tile: {...KinkyDungeonTilesGet(backflip_x + "," + backflip_y)}}
+
                 let result = KinkyDungeonLaunchAttack(en, 1);
                 if (result == "confirm" || result == "dialogue") return "Fail";
                 if (result == "hit" || result == "capture") {
@@ -1493,6 +1505,8 @@ KinkyDungeonSpellSpecials["DLSB_Displacement"] = (spell, _data, targetX, targetY
                     }
                     KinkyDungeonTrapMoved = true;  // Backflipping into dangerous mechanics is the RDM way~
                     KDMovePlayer(backflip_x, backflip_y, true, true);
+                    DLSB_HandleDisplacementTrapTitle(preTitleCheck);
+
                     KinkyDungeonRemoveBuffsWithTag(en, ["displaceend"]);
                     KinkyDungeonRemoveBuffsWithTag(KDPlayer(), ["displaceend"]);
                     KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_DisplacementSuccess"), "#e7cf1a", 1, false);
@@ -1502,6 +1516,8 @@ KinkyDungeonSpellSpecials["DLSB_Displacement"] = (spell, _data, targetX, targetY
                 } else if (result == "miss") {
                     KinkyDungeonTrapMoved = true;  // Backflipping into dangerous mechanics is the RDM way~
                     KDMovePlayer(backflip_x, backflip_y, true, true);
+                    DLSB_HandleDisplacementTrapTitle(preTitleCheck);
+
                     KinkyDungeonRemoveBuffsWithTag(en, ["displaceend"]);
                     KinkyDungeonRemoveBuffsWithTag(KDPlayer(), ["displaceend"]);
                     KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_AttackMiss"), KDBaseRed, 1, true);
@@ -1519,6 +1535,23 @@ KinkyDungeonSpellSpecials["DLSB_Displacement"] = (spell, _data, targetX, targetY
         KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_NoTarget"), KDBaseRed, 1, true);
     }
     return "Fail";
+}
+
+// A tricky workaround to check if the player used Displacement to enter bondage furniture.
+function DLSB_HandleDisplacementTrapTitle(data){
+    let tile = KinkyDungeonTilesGet(KinkyDungeonPlayerEntity.x + "," + KinkyDungeonPlayerEntity.y);
+	if (data.tile && data.tile.Type == "Trap" && KDFurniture[data.tile.Furniture]
+        && (data.tile.Trap == (data.tile.Furniture+"Trap") || data.tile.Trap == "BarrelTrap")
+        && !KinkyDungeonFlags.has("nojailbreak")    // I don't know what this does.
+        && !tile.Trap                               // Did we consume the trap with our face?
+    ){
+        // And did the trap actually trigger?
+        if(data.prev == KDMapData.TrapsTriggered - 1){
+            // Unlock the player title.
+            console.log("Title!")
+            KinkyDungeonSetFlag("DLSB_UnlockRedMage", -1)
+        }
+    }
 }
 
 //#region Blade Twirl
@@ -2037,4 +2070,58 @@ KDPlayerTitles["DLSB_ClassSpellblade"] = {
     "category": "Classes",
     "icon": "None",
 };
+
+// Mistress of Foils - Obtain ALL Thrusting Swords
+KDPlayerTitles["DLSB_ThrustingSwordsCollector"] = {
+    "unlockCondition": () => {
+
+        let vanillaSwords = true;
+        ["DLSP_Spindle","Foil","Rapier"].forEach((e) => {if(!KinkyDungeonInventoryGetWeapon(e)){vanillaSwords = false;}})
+
+
+        let DLSE_Crossmod = KDGameData.DollLia?.ToyBox ? true : false
+        let DLSE_Swords = true;
+        if(DLSE_Crossmod && KDModSettings["DLSEMCM"]["DLSEMCM_ThrustingSwords"]){
+            ["DLSE_MagicEpee","DLSE_Estoc","DLSE_FreezingPoint","DLSE_FracturedVessel"].forEach((e) => {if(!KinkyDungeonInventoryGetWeapon(e)){DLSE_Swords = false;}})
+        }
+
+        // console.log("RAN CHECK FOR TITLE")
+        // console.log(vanillaSwords)
+        // console.log(DLSE_Swords)
+        return vanillaSwords && (DLSE_Crossmod ? DLSE_Swords : true)
+    },
+    "priority": 2,
+    "color": "#7d30e7", 
+    "titleActive": () => {
+        return false;
+    },
+    "titleActivate": () => {
+        return false;
+    },
+    "titleDeactivate": () => {
+        return false;
+    },
+    "category": "DLSB_PlayerTitles",
+    "icon": "None",
+}
+
+// Red Mage - Displacement into bad.
+KDPlayerTitles["DLSB_RedMage"] = {
+    "unlockCondition": () => {
+        return (KinkyDungeonFlags.get("DLSB_UnlockRedMage") != undefined);
+    },
+    "priority": 2,
+    "color": "#bc1515", 
+    "titleActive": () => {
+        return false;
+    },
+    "titleActivate": () => {
+        return false;
+    },
+    "titleDeactivate": () => {
+        return false;
+    },
+    "category": "DLSB_PlayerTitles",
+    "icon": "None",
+}
 KDPlayerTitlesRefreshCategories()
