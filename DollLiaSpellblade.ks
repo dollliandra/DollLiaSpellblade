@@ -552,6 +552,9 @@ KDAddEvent(KDEventMapSpell, "getWeapon", "DLSB_Mageblade", (_e, _spell, data) =>
         && KDGameData.DollLia.Spellblade.boundWeapon
         && data.flags?.weapon?.name == KDWeapon({ name: KDGameData.DollLia.Spellblade.boundWeapon })?.name
         && (!KinkyDungeonIsArmsBound(false, true) || (KinkyDungeonCanStand() && KinkyDungeonSlowLevel < 2))
+
+        // Either has Spellfletching or weapon is NOT a bow.
+        && ((KDHasSpell("DLSB_Spellfletching")) || (!(KinkyDungeonPlayerDamage?.tags && KinkyDungeonPlayerDamage.tags.includes("bow"))))
     ) {
         data.flags.HandsFree = true;
     }
@@ -580,6 +583,11 @@ function Inv_IsBoundWeapon(weapon){
     return (weapon.name == KDGameData.DollLia.Spellblade.boundWeapon) && KinkyDungeonInventoryGet(KDGameData.DollLia.Spellblade.boundWeapon);
 }
 
+function Inv_IsBow(weapon){
+    //console.log(KDWeapon(weapon))
+    return KDWeapon(weapon)?.tags && KDWeapon(weapon).tags.includes("bow")
+}
+
 // Update the default inventory options to include Bound Weapon.
 let KDInvDefault = KDInventoryActionsDefault.weapon;
 KDInventoryActionsDefault.weapon = (item) => {
@@ -605,7 +613,13 @@ KDInventoryAction["DLSB_BindWeapon"] = {
     valid: (player, item) => {
         if (!(item?.type == Weapon && !KDWeapon(item)?.noHands && !KDWeapon(item)?.unarmed)) return false;
         if (KDInventoryActionContainer(player)) return false;
-        return item.name != KDGameData.DollLia.Spellblade.boundWeapon;
+
+        // Either weapon is NOT a bow, or we have Spellfletching
+        if(!Inv_IsBow(item) || KDHasSpell("DLSB_Spellfletching")){
+            // Valid if not current binding.
+            return item.name != KDGameData.DollLia.Spellblade.boundWeapon;
+        }
+        return false;
     },
     label:  (_player, _item) => {
         // if (KDGameData.DollLia.Spellblade.boundWeapon && KinkyDungeonInventoryGet(KDGameData.DollLia.Spellblade.boundWeapon))
@@ -692,7 +706,11 @@ KDInventoryAction["DLSB_BindWeapon_Legacy"] = {
 
         if (!(item?.type == Weapon && !KDWeapon(item)?.noHands && !KDWeapon(item)?.unarmed)) return false;
         if (KDInventoryActionContainer(player)) return false;
-        return item.name != KDGameData.DollLia.Spellblade.boundWeapon;//KDGameData.AttachedWep;
+        // Either weapon is NOT a bow, or we have Spellfletching
+        if(!Inv_IsBow(item) || KDHasSpell("DLSB_Spellfletching")){
+            // Valid if not current binding.
+            return item.name != KDGameData.DollLia.Spellblade.boundWeapon;
+        }
     },
     label:  (_player, _item) => {
         if (KDGameData.DollLia.Spellblade.boundWeapon && KinkyDungeonInventoryGet(KDGameData.DollLia.Spellblade.boundWeapon))
@@ -2192,8 +2210,8 @@ KinkyDungeonLearnableSpells[2][1].push("DLSB_Preparation");
 KinkyDungeonLearnableSpells[2][2].push("DLSB_ArcaneSynergy");
 KinkyDungeonLearnableSpells[2][2].push("DLSB_Mageblade");
 KinkyDungeonLearnableSpells[2][2].push("DLSB_Mageblade_Invis");
-KinkyDungeonLearnableSpells[2][2].push("DLSB_Spellfletching");         // Not sure if balanced.
 KinkyDungeonLearnableSpells[2][2].push("DLSB_HexedBlade");
+KinkyDungeonLearnableSpells[2][2].push("DLSB_Spellfletching");
 // Col 3 - Upgrades
 KinkyDungeonLearnableSpells[2][3].push("DLSB_SpellweaverQueue");
 KinkyDungeonLearnableSpells[2][3].push("DLSB_Blademistress");         // Not sure if balanced.

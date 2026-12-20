@@ -2,7 +2,7 @@ Version 0.60:
 ======================
 - NEW: Spindle - Based off of a Turkish drop spindle, it pokes slightly worse than a Foil, but has higher base damage.
 - NEW: Spellfletching - This upgrade lets you enchant your arrows with Spellweaver charges. Each arrow has a unique sprite by DOLL-14.
-- NEW: Blademistress:
+- NEW: Melee Mastery:
  > Adds raw Spellweaver damage to large weapons, and enables using Spellblade actions with them.
  > Spellweaver uses the crit mod of your non-heavy weapon if it's greater than 130%.
 - NEW: Player Titles - Gain them for trying out Spellblade, collecting all thrusting swords, and other tasks.
@@ -12,20 +12,22 @@ Version 0.60:
 - BUFF: Invisibility Hexweaver: Now deals 20 damage, tripled against unaware targets, making it the highest damage spellweaver.
 - BUFF: Displacement now has a maximum backflip range of 3, up from 2. Should make it actually disengage you from melee enemies more often.
 
-- CHANGE: Bound Weapon now functions from the inventory like Dual Wield. You can still use the old system too.
+- CHANGE: Bound Weapon now functions from the inventory like Dual Wield. You can still use the old system by assigning "Bind Weapon" to your hotbar.
 
 - NERF: Spellblade starts with the Spindle, a slightly weaker Foil, but with higher base damage.
-- NERF: You cannot use 2H/Heavy/Massive/Colossal weapons with Spellweaver. You cannot use Bows either, unless you have Spellfletching.
+- NERF: You cannot use 2H/Heavy/Massive/Colossal weapons with Spellblade actives, without Melee Mastery.
+- NERF: You cannot use Bows with Spellblade actives, unless you have Spellfletching.
+- NERF: You can no longer fire multiple arrows under a single Spellweaver charge using Bound Weapon. (Abuse case similar to Telekinesis 101)
 
 - BUGFIX: Off-hand inventory action shows when you learn Spellblade's Off-Hand, like all other classes.
 
 - CROSSMOD: Freezing Point (DollLia's Toy Box) requires a frozen blade to perform Blade Twirl.
 - CROSSMOD: Whips (DollLia's Toy Box) don't erroneously give you a Earth Spellweaver for swinging them.
 - CROSSMOD: A player title checks for thrusting swords from DollLia's Toy Box if it's installed.
+- CROSSMOD: Blade Twirl with Freezing Point (DollLia's Toy Box Mod) now fails if the weapon has no blade.
+- CROSSMOD: Melee Mastery recognizes the Colossal tag of weapons from DollLia's Toy Box.
 
 - Reorganized the Spellblade's spell list.
-- Blade Twirl with Freezing Point (DollLia's Toy Box Mod) now fails if the weapon has no blade.
-- Blademistress recognizes the Colossal tag of weapons from DollLia's Toy Box.
 
 
 v0.54:
@@ -55,3 +57,15 @@ v0.51:
 * BUGFIX - Blade Twirl blocks projectiles consistently.
 * BUGFIX - Blade Twirl no longer blocks ground-targeted AoEs.
 * Mod Configuration Menu
+
+
+
+
+
+TO-DO:
+==============
+Solution for melee-range spells causing enemies to tease you.
+ > There's no good handle for me to mod this in.
+
+Custom SFX and other properties for Spellfletched arrows.
+ > Earth travels slower, Lightning pierces, etc.

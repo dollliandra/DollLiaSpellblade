@@ -39,14 +39,25 @@ KDTestSpellHits() - If another mod overrides this function, disable this feature
 
 KDInventoryActionsDefault.weapon() - This mod wraps this function to add extra inventory options to the weapon menu.
 
+Other mod-added spells might not be recognized properly by Spellblade. I can handle these on a case-by-case basis, but I need to know the spell.
+
+
+#=================================#
+#   Bug Reports & Contributions   #
+#=================================#
+
+Please use the modding-bugs forum channel in the Kinky Dungeon discord to report bugs, or alternatively, the Spellweaver mod's post in the mods forum channel.
+
+If you see a strange Spellweaver charge with question marks all over it, that means my mod didn't recognize whatever spell you used/blocked.
+ > Report the spell name, please.
+ > Better yet, use Ctrl + Shift + I to bring up the console, and look for my debug message that says "WEIRD SPELL ALERT".
+
 
 
 #=========================================#
 #==  Kinky Dungeon - Spellblade Class   ==#
 #==       Credits & Attributions        ==#
 #=========================================#
-
-
 
 ### Doll.Lia ###
 
