@@ -205,6 +205,26 @@ function resolveSpellweaver(e, data, spellweaverBuff, arcaneArchery){
                 }
             }
             break;
+        case "electric":
+            // Fork via Conductivity
+            if(KinkyDungeonFlags.get("DLSB_HexedBlade")){
+                let conductionBuff = Object.assign({}, KDConduction);       // Deep copy KDConduction
+                conductionBuff.duration = 4;                                // Custom duration
+                KDApplyBuffToEntity(data.enemy, conductionBuff);            // Put it on the target
+
+                // Find an enemy nearby and also apply it, creating a "chain lightning"
+                // console.log("Chaining Lightning")
+                // console.log(data.enemy)
+                let nearbyEn = KDNearbyEnemies(data.enemy.x, data.enemy.y, 2, false, true);         // Get nearby enemies
+                nearbyEn = nearbyEn.filter((nearTest) => {return nearTest.id != data.enemy.id})     // Filter out the initial target
+                ///console.log(nearbyEn)
+                if(nearbyEn && nearbyEn.length > 0){
+                    // Select a random enemy nearby.
+                    let targetEn = nearbyEn[Math.floor(KDRandom() * nearbyEn.length)]
+                    KDApplyBuffToEntity(targetEn, conductionBuff);            // Put it on the target
+                }
+            }
+            break;
         case "air":
             if(KinkyDungeonFlags.get("DLSB_HexedBlade")){
                 let air_e = {power: 0.8, dist: 1.0}
@@ -323,7 +343,7 @@ function resolveSpellweaver(e, data, spellweaverBuff, arcaneArchery){
             }
         }
     }
-    if(KinkyDungeonFlags.get("DLSB_Blademistress")){
+    if(KinkyDungeonFlags.get("DLSB_Blademistress") && !arcaneArchery){
         let heavyTags = 0;
         if(KinkyDungeonPlayerDamage?.clumsy){heavyTags++}
         if(KinkyDungeonPlayerDamage?.massive){heavyTags++}

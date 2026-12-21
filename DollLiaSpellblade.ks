@@ -981,7 +981,7 @@ function DLSB_Spellweaver_BuffType(data, forceTag = null, forceDur = null){
             spellweaverBuff_Power       = spellweaverBuff_Power;
             spellweaver_buffSprite      = "DLSB_Spellweaver_electric";
             spellweaver_buffText        = "DLSB_Spellweaver_electric";
-            spellweaver_buffTime        = KinkyDungeonFlags.get("DLSB_HexedBlade") ? 2 : null
+            //spellweaver_buffTime        = KinkyDungeonFlags.get("DLSB_HexedBlade") ? 2 : null
             break; 
         case "air":
             spellweaver_type            = "stun";

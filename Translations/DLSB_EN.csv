@@ -67,7 +67,7 @@ KinkyDungeonSpellDescriptionDLSB_HexedBlade,"You are capable of weaving more pot
 KinkyDungeonBuffDLSB_Spellweaver_firehex,"Hexweaver: Your next melee weapon attack deals an additional 40 fire damage."
 KinkyDungeonBuffDLSB_Spellweaver_icehex,"Hexweaver: Your next melee weapon attack deals an additional 30 ice damage and slows/freezes the target."
 KinkyDungeonBuffDLSB_Spellweaver_earthhex,"Hexweaver: Your next melee weapon attack deals an additional 30 crush damage and briefly grants Stoneskin."
-KinkyDungeonBuffDLSB_Spellweaver_electrichex,"Hexweaver: Your next melee weapon attack deals an additional 30 electric damage and stuns briefly."
+KinkyDungeonBuffDLSB_Spellweaver_electrichex,"Hexweaver: +30 electric damage. Applies conductive to target and a nearby enemy before hit."
 KinkyDungeonBuffDLSB_Spellweaver_airhex,"Hexweaver: Your next melee weapon attack deals an additional 30 blast damage and pushes the target back."
 KinkyDungeonBuffDLSB_Spellweaver_waterhex,"Hexweaver: Your next melee weapon attack deals an additional 40 soap damage."
 
