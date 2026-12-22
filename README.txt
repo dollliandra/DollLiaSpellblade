@@ -29,6 +29,7 @@ Mod Configuration Menu is included.
 
 Tips & Tricks:
  > Fleche and Displacement have SP costs based on your Sprint cost. These are reduced when you learn the upgrade "Athlete".
+ > Displacement is useful with Bows to make distance from your enemy. Applying vulnerable with Fancy Footwork allows you land a critical arrow after.
 
 
 #========================================#

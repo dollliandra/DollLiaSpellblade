@@ -1452,10 +1452,9 @@ let TestSpellblade = (spell) => {
     // 2.) Cannot perform actions with a bow by default.
     let weaponIsBow = false;
     if(KinkyDungeonPlayerDamage?.tags && KinkyDungeonPlayerDamage.tags.includes("bow")){
-
+        weaponIsBow = true;
         if(!KDHasSpell("DLSB_Spellfletching") ){
             KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_InvalidWeapon_Bow"), KDBaseRed, 1, true);
-            weaponIsBow = true;
             // Tutorialize it to the player.
             if (!KinkyDungeonFlags.get("tut_DLSB_BowFail")) {
                 KinkyDungeonSendTextMessage(10, TextGet("KDTut_FlecheFail_Bow"), KDTutorialColor, 10);
