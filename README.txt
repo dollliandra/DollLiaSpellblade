@@ -44,7 +44,7 @@ Hexblade Effects:
    -----------
 Fire            - Additional fire damage.
 Lightning       - Makes target and a nearby enemy conductive before hit, causing a chain lightning strike.
-Air             - 
+Air             - Knockback. Deals 50% more damage if target hits a wall.
 Ice             - Freezes a slowed target.
 Water           - Applies vine restraints if the target is drenched.
 Earth           - Additional earth damage, slows the target, and grants/extends Stoneskin by 4 turns.
@@ -54,7 +54,7 @@ Leather         - Leather restraints.
 Metal           - Metal restraints.
 Latex (Slime)   - Slime restraints.
 Latex (Solid)   - Latex restraints.
-Physics         - 
+Physics         - Adds a stack of Quickness.
 Summoning       - Summon a temporary familiar.
 Telekinesis     - N/A
 
@@ -90,6 +90,9 @@ Please use the modding-bugs forum channel in the Kinky Dungeon discord to report
 If you see a strange Spellweaver charge with question marks all over it, that means my mod didn't recognize whatever spell you used/blocked.
  > Report the spell name, please.
  > Better yet, use Ctrl + Shift + I to bring up the console, and look for my debug message that says "WEIRD SPELL ALERT".
+
+KNOWN ISSUES:
+ > Water Hexweaver doesn't conjure actual vine restraints, only fills the binding bar. Something is wrong with the "Vine" bindtype in base Kinky Dungeon.
 
 
 

@@ -174,7 +174,7 @@ function resolveSpellweaver(e, data, spellweaverBuff, arcaneArchery){
     console.log(data)
     console.log(spellweaverBuff)
 
-    let bonusDamage_Light = 0;
+    let bonusDamage = 0;
     // Handle special case events before attack.
     switch(spellweaverBuff.DLSB_Spellweaver_SpellTag){
         case "ice":
@@ -230,9 +230,50 @@ function resolveSpellweaver(e, data, spellweaverBuff, arcaneArchery){
             break;
         case "air":
             if(KinkyDungeonFlags.get("DLSB_HexedBlade")){
-                let air_e = {power: 0.8, dist: 1.0}
+                let air_e = {power: 0.8, dist: 2.0}
                 // Just call the Knockback function. Kinda weird solution, but it works!
-                KDEventMapWeapon.playerAttack["Knockback"](air_e, null, data)
+                //KDEventMapWeapon.playerAttack["Knockback"](air_e, null, data)
+
+                // Copied from Knockback event.
+                if (air_e.dist && data.enemy && data.targetX && data.targetY && !data.miss && !data.disarm && !KDHelpless(data.enemy)) {
+                    if (data.enemy.Enemy
+                        && !data.enemy.Enemy.tags.noknockback
+                        && !KDIsImmobile(data.enemy)
+                    ){
+                        let dist = air_e.dist;
+                        if (data.enemy.Enemy.tags.unflinching || data.enemy.Enemy.tags.stunresist) {
+                            dist -= 1;
+                        }
+                        if (data.enemy.Enemy.tags.unstoppable) {
+                            dist -= 1;
+                        }
+
+                        let tilesMoved = 0
+                        for (let i = 0; i < dist; i++) {
+                            let newX = Math.round(data.enemy.x + (data.enemy.x - KinkyDungeonPlayerEntity.x)
+                                / KDistEuclidean(data.enemy.y - KinkyDungeonPlayerEntity.y, data.enemy.x - KinkyDungeonPlayerEntity.x)
+                            );
+                            let newY = Math.round(data.enemy.y + (data.enemy.y - KinkyDungeonPlayerEntity.y)
+                                / KDistEuclidean(data.enemy.y - KinkyDungeonPlayerEntity.y, data.enemy.x - KinkyDungeonPlayerEntity.x)
+                                );
+                            if (KinkyDungeonMovableTilesEnemy.includes(KinkyDungeonMapGet(newX, newY))
+                                && KinkyDungeonNoEnemy(newX, newY, true)) {
+                                KDMoveEntity(data.enemy, newX, newY, false);
+                                KinkyDungeonSetEnemyFlag(data.enemy, "takeFF", 1);
+                                KinkyDungeonRemoveBuffsWithTag(data.enemy, ["displaceend"]);
+                                tilesMoved++;
+                            }
+                        }
+
+                        // Handle Wall Splat Mechanic
+                        if(tilesMoved < dist){
+                            //let wallSplatAmt = dist - tilesMoved
+                            //bonusDamage += wallSplatAmt * 0.5
+                            bonusDamage += 1.5;
+                            KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/ClangDeep.ogg");   // Play SFX to indicate it better.
+                        }
+                    }
+                }
             }
             break;
         case "water":
@@ -255,7 +296,7 @@ function resolveSpellweaver(e, data, spellweaverBuff, arcaneArchery){
                     //KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/" + "Shield" + ".ogg", undefined, undefined);
                 }
                 // Add any unused healing to the raw damage.
-                bonusDamage_Light = Math.max(HEXBLADE_LIGHTHEAL - healAmt, 0)
+                bonusDamage = Math.max(HEXBLADE_LIGHTHEAL - healAmt, 0)
 
                 // // Stun the enemy if already blind
                 // if(data.enemy.blind){
@@ -352,7 +393,7 @@ function resolveSpellweaver(e, data, spellweaverBuff, arcaneArchery){
             break;
     }
 
-    let spellweaverDmg  = spellweaverBuff?.power + bonusDamage_Light;
+    let spellweaverDmg  = spellweaverBuff?.power + bonusDamage;
     let spellweaverCrit = spellweaverBuff?.DLSB_Spellweaver_Crit;
 
     // Handle the weapon type upgrades here.
