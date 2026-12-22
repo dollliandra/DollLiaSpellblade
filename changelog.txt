@@ -8,10 +8,12 @@ Version 0.60:
 - NEW: Player Titles - Gain them for trying out Spellblade, collecting all thrusting swords, and other tasks.
 
 - BUFF: Spellblade can purchase its first Spell Tree for free, same as Wizard.
-- BUFF: Hexed Blade requires Arcane Synergy, but costs 1 less SP. (Down from 2)
-- BUFF: Invisibility Hexweaver: Now deals 20 damage, tripled against unaware targets, making it the highest damage spellweaver.
+- BUFF: Hexblade requires Arcane Synergy, but costs 1 less SP. (Down from 2)
 - BUFF: Displacement now has a maximum backflip range of 3, up from 2. Should make it actually disengage you from melee enemies more often.
 
+- CHANGE: Lightning Hexweaver: Applies Conductive to target and a nearby enemy BEFORE it hits, causing chain lightning.
+- CHANGE: Invisibility Hexweaver: Now deals 20 damage, tripled against unaware targets, making it the highest damage spellweaver.
+- CHANGE: Light Hexweaver: Now deals 20 damage and heals 15 WP. Excess healing is added to damage, making it deal up to 35.
 - CHANGE: Bound Weapon now functions from the inventory like Dual Wield. You can still use the old system by assigning "Bind Weapon" to your hotbar.
 
 - NERF: Spellblade starts with the Spindle, a slightly weaker Foil, but with higher base damage.

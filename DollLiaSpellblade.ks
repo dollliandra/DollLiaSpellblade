@@ -416,10 +416,21 @@ let DLSB_Spellblade_HexedBlade = {
     level:1, passive: true, type:"", onhit:"", time: 0, delay: 0, range: 0, lifetime: 0, power: 0, damage: "inert",
     events: [
         {type: "DLSB_HexedBlade", trigger: "duringCrit"},
+        {type: "DLSB_HexbladeEnableHeal", trigger: "tick"},
     ],
     learnFlags: ["DLSB_HexedBlade"],        // Set a flag when you learn this spell, probably more performant than checking if you have the spell.
     spellPointCost: 1,                      // Make it cost ?
 }
+
+// If you have Blessing of Light, give healEnabled.
+// > TODO - Solution that only ever fires once.
+KDAddEvent(KDEventMapSpell, "tick", "DLSB_HexbladeEnableHeal", (e, spell, data) => {
+    if (!KinkyDungeonFlags.get("healEnabled")){
+        if(KDHasSpell("ApprenticeLight")){
+            KinkyDungeonSetFlag("healEnabled", -1);
+        }
+    }
+});
 
 KDAddEvent(KDEventMapSpell, "duringCrit", "DLSB_HexedBlade", (e, spell, data) => {
     //console.log("Knowledge - During Crit:")
