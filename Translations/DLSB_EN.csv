@@ -55,7 +55,7 @@ KinkyDungeonBuffDLSB_Spellweaver_summon,"Spellweaver: Your next weapon attack de
 KinkyDungeonBuffDLSB_Spellweaver_physics,"Spellweaver: Your next weapon attack deals +20 blast damage."
 KinkyDungeonBuffDLSB_Spellweaver_telekinesis,"Spellweaver: Your next weapon attack deals +20 blast damage "
 
-KinkyDungeonBuffDLSB_Spellweaver_light,"Spellweaver: Your next weapon attack deals +30 holy damage."
+KinkyDungeonBuffDLSB_Spellweaver_light,"Spellweaver: Your next weapon attack deals +20 holy damage."
 KinkyDungeonBuffDLSB_Spellweaver_shadow,"Spellweaver: Your next weapon attack deals +30 shadow damage."
 KinkyDungeonBuffDLSB_Spellweaver_stealth,"Spellweaver: Your next weapon attack deals +20 blast damage."
 KinkyDungeonBuffDLSB_Spellweaver_knowledge,"Spellweaver: Your next weapon attack deals +20 blast damage."
@@ -85,7 +85,7 @@ KillDLSB_HexedAlly,"The familiar dissolves into spectral ash."
 KinkyDungeonBuffDLSB_Spellweaver_physicshex,"Hexweaver: Your next weapon attack deals +20 blast damage and grants Quickness."
 KinkyDungeonBuffDLSB_Spellweaver_telekinesishex,"Hexweaver: Your next weapon attack deals +30 blast damage."
 
-KinkyDungeonBuffDLSB_Spellweaver_lighthex,"Hexweaver: Your next weapon attack deals +30 holy damage and blinds/stuns the target."
+KinkyDungeonBuffDLSB_Spellweaver_lighthex,"Hexweaver: Your next weapon attack deals +20 holy damage and heals 15 WP. Excess heal is converted into bonus damage."
 KinkyDungeonBuffDLSB_Spellweaver_shadowhex,"Hexweaver: Your next weapon attack deals +30 shadow damage, x1.5 in shadow."
 KinkyDungeonBuffDLSB_Spellweaver_stealthhex,"Hexweaver: Your next weapon attack deals +20 blast damage, x3 against the unaware."
 KinkyDungeonBuffDLSB_Spellweaver_knowledgehex,"Hexweaver: Your next weapon attack deals +20 blast damage and can super crit."
@@ -160,7 +160,7 @@ KinkyDungeonSpellDLSB_FancyFootwork,"Fancy Footwork"
 KinkyDungeonSpellDescriptionDLSB_FancyFootwork,"You have refined your form when making special attacks:|> Flèche can target an adjacent enemy to dash through them. Does not work on immobile enemies such as barricades or turrets.|> Displacement makes the target vulnerable if it strikes them while they are attacking."
 
 KinkyDungeonSpellDLSB_Blademistress,"Melee Mastery"
-KinkyDungeonSpellDescriptionDLSB_Blademistress,"Your mastery of blades gives you the following bonuses:|> You can perform Spellblade actions with any melee weapon.|> While wielding a Light weapon with higher than 130% base crit, it also applies to Spellweaver.|> Spellweaver deals +5 more damage if your weapon is 2H, Heavy, or Massive. This effect stacks."
+KinkyDungeonSpellDescriptionDLSB_Blademistress,"Your mastery of blades gives you the following bonuses:|> You can perform Spellblade actions with any melee weapon.|> While wielding a Light melee weapon with higher than 130% base crit, it also applies to Spellweaver.|> Spellweaver deals +5 more damage if your melee weapon is 2H, Heavy, or Massive. This effect stacks."
 
 KinkyDungeonSpellDLSB_Spellfletching,"Spellfletching"
 KinkyDungeonSpellDescriptionDLSB_Spellfletching,"You can perform Spellblade actions with bows and crossbows.|---|When enabled: Enchant your arrows and bolts with Spellweaver. The enchantment is 33% weaker when applied this way.|> Cannot be used at the same time as other arrow spells such as Fire Arrows."

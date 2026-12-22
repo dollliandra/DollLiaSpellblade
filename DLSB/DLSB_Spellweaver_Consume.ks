@@ -168,10 +168,13 @@ KDAddEvent(KDEventMapBullet, "bulletHitEnemy", "DLSB_Spellfletching", (e, b, dat
 
 //#region Resolve Spellweaver
 ////////////////////////////////////////////////////
+const HEXBLADE_LIGHTHEAL = 1.5
 function resolveSpellweaver(e, data, spellweaverBuff, arcaneArchery){
     console.log(e)
     console.log(data)
     console.log(spellweaverBuff)
+
+    let bonusDamage_Light = 0;
     // Handle special case events before attack.
     switch(spellweaverBuff.DLSB_Spellweaver_SpellTag){
         case "ice":
@@ -234,20 +237,34 @@ function resolveSpellweaver(e, data, spellweaverBuff, arcaneArchery){
             break;
         case "light":
             if(KinkyDungeonFlags.get("DLSB_HexedBlade")){
-                // Stun the enemy if already blind
-                if(data.enemy.blind){
-                    // Damage the enemy as if using an ElementalEffect event.
-                    KinkyDungeonDamageEnemy(data.enemy, {
-                        type: "stun",
-                        damage: 0,
-                        time: 2,
-                        // bind: 0,
-                        // distract: null,
-                        // addBind: false,
-                        // bindType: null,
-                    }, false, e.power < 0.5, undefined, undefined, KinkyDungeonPlayerEntity);
+                const healPoolBuff = KDEntityGetBuff(KDPlayer(), "DamageWP");
+                let healPool = 0;
+                if(healPoolBuff && healPoolBuff.power > 0){
+                    healPool = healPoolBuff.power
                 }
-                KDBlindEnemy(data.enemy, 5);
+                //let healAmt = (HEXBLADE_LIGHTHEAL <= healPool) ? HEXBLADE_LIGHTHEAL : healPool;
+                let healAmt = Math.min(healPool, HEXBLADE_LIGHTHEAL)
+                if(healAmt > 0){
+                    KDChangeWill("lightheal", "heal", "LightHealDamageWP", healAmt, false);
+                    //KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/" + "Shield" + ".ogg", undefined, undefined);
+                }
+                // Add any unused healing to the raw damage.
+                bonusDamage_Light = Math.max(HEXBLADE_LIGHTHEAL - healAmt, 0)
+
+                // // Stun the enemy if already blind
+                // if(data.enemy.blind){
+                //     // Damage the enemy as if using an ElementalEffect event.
+                //     KinkyDungeonDamageEnemy(data.enemy, {
+                //         type: "stun",
+                //         damage: 0,
+                //         time: 2,
+                //         // bind: 0,
+                //         // distract: null,
+                //         // addBind: false,
+                //         // bindType: null,
+                //     }, false, e.power < 0.5, undefined, undefined, KinkyDungeonPlayerEntity);
+                // }
+                // KDBlindEnemy(data.enemy, 5);
             }
             break;
         case "shadow":
@@ -329,7 +346,7 @@ function resolveSpellweaver(e, data, spellweaverBuff, arcaneArchery){
             break;
     }
 
-    let spellweaverDmg  = spellweaverBuff?.power;
+    let spellweaverDmg  = spellweaverBuff?.power + bonusDamage_Light;
     let spellweaverCrit = spellweaverBuff?.DLSB_Spellweaver_Crit;
 
     // Handle the weapon type upgrades here.

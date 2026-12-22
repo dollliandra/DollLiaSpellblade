@@ -1103,6 +1103,7 @@ function DLSB_Spellweaver_BuffType(data, forceTag = null, forceDur = null){
         case "light":
             spellweaver_type            = "holy";
             spellweaver_color           = KDBaseYellow;
+            spellweaverBuff_Power       = DLSB_SPELLWEAVER_POWER_UTIL;
             spellweaver_buffSprite      = "DLSB_Spellweaver_light";
             spellweaver_buffText        = "DLSB_Spellweaver_light";
             break;

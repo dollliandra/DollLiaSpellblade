@@ -30,7 +30,45 @@ Mod Configuration Menu is included.
 Tips & Tricks:
  > Fleche and Displacement have SP costs based on your Sprint cost. These are reduced when you learn the upgrade "Athlete".
  > Displacement is useful with Bows to make distance from your enemy. Applying vulnerable with Fancy Footwork allows you land a critical arrow after.
+ > Telekinesis doesn't trigger Spellweaver, but it's still useful to land hits with Spellweaver.
 
+
+#=================================#
+#       Spellweaver Effects       #
+#=================================#
+
+By default, Spellweaver adds flat damage to your next weapon attack. Binding schools add binding too.
+ > Learn Hexblade to unlock the bonus effects below.
+
+Hexblade Effects:
+   -----------
+Fire            - Additional fire damage.
+Lightning       - Makes target and a nearby enemy conductive before hit, causing a chain lightning strike.
+Air             - 
+Ice             - Freezes a slowed target.
+Water           - 
+Earth           - 
+
+Rope            - Rope restraints.
+Leather         - Leather restraints.
+Metal           - Metal restraints.
+Latex (Slime)   - Slime restraints.
+Latex (Solid)   - Latex restraints.
+Physics         - 
+Summoning       - Summon a temporary familiar.
+Telekinesis     - N/A
+
+Light           - Heal 15 WP. Excess healing is converted into bonus damage.
+Shadow          - 50% bonus damage in shadow.
+Obscurity       - 20 damage, tripled versus unaware.
+Enchantment     - TBD (School is incomplete at time of mod creation)
+Arcane          - If enchanted attack would crit, it super-crits instead.
+
+
+Tips & Tricks:
+ > Fleche and Displacement have SP costs based on your Sprint cost. These are reduced when you learn the upgrade "Athlete".
+ > Displacement is useful with Bows to make distance from your enemy. Applying vulnerable with Fancy Footwork allows you land a critical arrow after.
+ > Telekinesis doesn't trigger Spellweaver, but it's still useful to land hits with Spellweaver.
 
 #========================================#
 #====    Potential Mod Conflicts     ====#
