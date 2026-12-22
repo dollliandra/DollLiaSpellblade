@@ -20,7 +20,7 @@ KDAddEvent(KDEventMapSpell, "playerCast", "DLSB_Spellweaver_Spellfletching", (e,
         KDGameData.DollLia.Spellblade.spellweaver.shift();
 
         //console.log(data)
-        console.log(fletchingSource)
+        //console.log(fletchingSource)
 
 
         let fletchedSpell = {
@@ -170,9 +170,9 @@ KDAddEvent(KDEventMapBullet, "bulletHitEnemy", "DLSB_Spellfletching", (e, b, dat
 ////////////////////////////////////////////////////
 const HEXBLADE_LIGHTHEAL = 1.5
 function resolveSpellweaver(e, data, spellweaverBuff, arcaneArchery){
-    console.log(e)
-    console.log(data)
-    console.log(spellweaverBuff)
+    // console.log(e)
+    // console.log(data)
+    // console.log(spellweaverBuff)
 
     let bonusDamage = 0;
     // Handle special case events before attack.

@@ -917,6 +917,11 @@ function DLSB_Spellweaver_BuffType(data, forceTag = null, forceDur = null){
             // If a spell has no tags, this breaks. Notably occurs whenever you use a weapon's special.
             if(data.spell?.tags){
                 spellTag = data.spell.tags.find((spelltag) => DLSB_Checked_Tags.includes(spelltag))
+
+                // Handle "Command" line of spells
+                if(!spellTag && ((data.spell.tags.includes("command")) || (data.spell.name == "ZoneOfExcitement"))){
+                    spellTag = "generic"
+                }
             }
         }
         if(spellTag == "latex" && data.spell.prerequisite == "SlimeToLatex"){
@@ -965,6 +970,13 @@ function DLSB_Spellweaver_BuffType(data, forceTag = null, forceDur = null){
     // Switch statement to configure buff properties.
     // It's really messy, and I am sorry.
     switch(spellTag){
+        case "generic":
+            spellweaver_type            = "arcane";
+            spellweaver_color           = KDBaseLightBlue;
+            spellweaverBuff_Power       = KinkyDungeonFlags.get("DLSB_HexedBlade") ? DLSB_SPELLWEAVER_HEXED_POWER : spellweaverBuff_Power
+            spellweaver_buffSprite      = "DLSB_Spellweaver_generic";
+            spellweaver_buffText        = "DLSB_Spellweaver_generic"
+            break;
         // Elemental
         case "fire":
             spellweaver_type            = "fire";

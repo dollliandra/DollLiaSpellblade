@@ -38,7 +38,7 @@ KinkyDungeonSpellDLSB_SpellweaverQueue,"Twin Enchantment"
 KinkyDungeonSpellDescriptionDLSB_SpellweaverQueue,"You can store up to two charges of Spellweaver and Arcane Synergy.|> Only one Spellweaver charge can be used per attack.|> Only one Arcane Synergy charge can be used per cast."
 
 
-
+KinkyDungeonBuffDLSB_Spellweaver_generic,"Spellweaver: Your next weapon attack deals +30 arcane damage."
 KinkyDungeonBuffDLSB_Spellweaver_fire,"Spellweaver: Your next weapon attack deals +30 fire damage."
 KinkyDungeonBuffDLSB_Spellweaver_ice,"Spellweaver: Your next weapon attack deals +30 ice damage."
 KinkyDungeonBuffDLSB_Spellweaver_earth,"Spellweaver: Your next weapon attack deals +30 impact damage."
@@ -64,6 +64,7 @@ KinkyDungeonBuffDLSB_Spellweaver_knowledge,"Spellweaver: Your next weapon attack
 KinkyDungeonSpellDLSB_HexedBlade,"Hexblade"
 KinkyDungeonSpellDescriptionDLSB_HexedBlade,"You are capable of weaving more potent magics into your blade with Spellweaver, gaining bonus effects.|Bonus effect changes based upon the school of the cast spell.|Elements such as Fire will deal additional damage, while elements such as Ice can slow or freeze."
 
+KinkyDungeonBuffDLSB_Spellweaver_generichex,"Hexweaver: Your next weapon attack deals +40 arcane damage."
 KinkyDungeonBuffDLSB_Spellweaver_firehex,"Hexweaver: Your next weapon attack deals +40 fire damage."
 KinkyDungeonBuffDLSB_Spellweaver_icehex,"Hexweaver: Your next weapon attack deals +30 ice damage. Freezes the target if slowed."
 KinkyDungeonBuffDLSB_Spellweaver_earthhex,"Hexweaver: Your next weapon attack deals +35 impact damage, slows the target, and briefly grants/extends Stoneskin."
