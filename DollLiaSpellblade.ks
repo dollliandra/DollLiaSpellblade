@@ -983,8 +983,10 @@ function DLSB_Spellweaver_BuffType(data, forceTag = null, forceDur = null){
         case "earth":
             spellweaver_type            = "crush";
             spellweaver_color           = KDBaseOrange;
+            spellweaverBuff_Power       = KinkyDungeonFlags.get("DLSB_HexedBlade") ? ((DLSB_SPELLWEAVER_HEXED_POWER - spellweaverBuff_Power) * 0.5 + spellweaverBuff_Power) : spellweaverBuff_Power
             spellweaver_buffSprite      = "DLSB_Spellweaver_earth";
             spellweaver_buffText        = "DLSB_Spellweaver_earth";
+            spellweaver_buffTime        = KinkyDungeonFlags.get("DLSB_HexedBlade") ? 5 : null
             break; 
         case "electric":
             spellweaver_type            = "electric";
