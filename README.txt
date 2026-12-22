@@ -46,8 +46,8 @@ Fire            - Additional fire damage.
 Lightning       - Makes target and a nearby enemy conductive before hit, causing a chain lightning strike.
 Air             - 
 Ice             - Freezes a slowed target.
-Water           - 
-Earth           - 
+Water           - Applies vine restraints if the target is drenched.
+Earth           - Additional earth damage, slows the target, and grants/extends Stoneskin by 4 turns.
 
 Rope            - Rope restraints.
 Leather         - Leather restraints.

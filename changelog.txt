@@ -12,6 +12,7 @@ Version 0.60:
 - BUFF: Displacement now has a maximum backflip range of 3, up from 2. Should make it actually disengage you from melee enemies more often.
 
 - CHANGE: Lightning Hexweaver: Applies Conductive to target and a nearby enemy BEFORE it hits, causing chain lightning.
+- CHANGE: Water Hexweaver: Instead of gaining damage, now grows vines upon drenched targets.
 - CHANGE: Invisibility Hexweaver: Now deals 20 damage, tripled against unaware targets, making it the highest damage spellweaver.
 - CHANGE: Light Hexweaver: Now deals 20 damage and heals 15 WP. Excess healing is added to damage, making it deal up to 35.
 - CHANGE: Bound Weapon now functions from the inventory like Dual Wield. You can still use the old system by assigning "Bind Weapon" to your hotbar.

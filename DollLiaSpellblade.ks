@@ -1005,7 +1005,10 @@ function DLSB_Spellweaver_BuffType(data, forceTag = null, forceDur = null){
         case "water":
             spellweaver_type            = "soap";
             spellweaver_color           = KDBaseBlue;
-            spellweaverBuff_Power       = KinkyDungeonFlags.get("DLSB_HexedBlade") ? DLSB_SPELLWEAVER_HEXED_POWER : spellweaverBuff_Power
+            spellweaverBuff_Power       = spellweaverBuff_Power;
+            spellweaver_addBind         = false;    // Flip this later.
+            spellweaver_bindType        = "Vine";
+            spellweaver_bind            = (KinkyDungeonFlags.get("DLSB_HexedBlade") ? DLSB_SPELLWEAVER_HEXED_POWER_BINDAMT : DLSB_SPELLWEAVER_POWER_BINDAMT);
             spellweaver_buffSprite      = "DLSB_Spellweaver_water";
             spellweaver_buffText        = "DLSB_Spellweaver_water";
             break;

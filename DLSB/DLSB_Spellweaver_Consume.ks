@@ -235,6 +235,12 @@ function resolveSpellweaver(e, data, spellweaverBuff, arcaneArchery){
                 KDEventMapWeapon.playerAttack["Knockback"](air_e, null, data)
             }
             break;
+        case "water":
+            if(KinkyDungeonFlags.get("DLSB_HexedBlade")){
+                if(KDEntityHasBuff(data.enemy, "Drenched"))
+                spellweaverBuff.addBind = true;
+            }
+            break;
         case "light":
             if(KinkyDungeonFlags.get("DLSB_HexedBlade")){
                 const healPoolBuff = KDEntityGetBuff(KDPlayer(), "DamageWP");
