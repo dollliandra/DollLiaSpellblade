@@ -42,6 +42,7 @@ By default, Spellweaver adds flat damage to your next weapon attack. Binding sch
 
 Hexblade Effects:
    -----------
+Generic         - Additional arcane damage.
 Fire            - Additional fire damage.
 Lightning       - Makes target and a nearby enemy conductive before hit, causing a chain lightning strike.
 Air             - Knockback. Deals 50% more damage if target hits a wall.
@@ -62,7 +63,7 @@ Light           - Heal 15 WP. Excess healing is converted into bonus damage.
 Shadow          - 50% bonus damage in shadow.
 Obscurity       - 20 damage, tripled versus unaware.
 Enchantment     - TBD (School is incomplete at time of mod creation)
-Arcane          - If enchanted attack would crit, it super-crits instead.
+Knowledge       - If enchanted attack would crit, it super-crits instead.
 
 
 Tips & Tricks:

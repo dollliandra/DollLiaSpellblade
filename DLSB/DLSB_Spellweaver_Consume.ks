@@ -22,6 +22,9 @@ KDAddEvent(KDEventMapSpell, "playerCast", "DLSB_Spellweaver_Spellfletching", (e,
         //console.log(data)
         //console.log(fletchingSource)
 
+        // Copy the arrow crit?
+        //let arrowCrit = data.bulletfired.bullet.damage.crit
+
 
         let fletchedSpell = {
             // Needs configuring per spell
@@ -400,11 +403,18 @@ function resolveSpellweaver(e, data, spellweaverBuff, arcaneArchery){
     if(KinkyDungeonFlags.get("DLSB_Blademistress")){//KinkyDungeonFlags.get("DLSB_Nightblade")){
         //console.log(KinkyDungeonPlayerDamage)
 
-        // Change crit modifier if weapon is light.
-        if(KinkyDungeonPlayerDamage?.light && KinkyDungeonPlayerDamage?.crit){
-            if(KinkyDungeonPlayerDamage.crit > spellweaverCrit){
-                spellweaverCrit = KinkyDungeonPlayerDamage.crit;
-            }
+        // Change crit modifier if player has Melee Mastery
+        // > Instead of reading KinkyDungeonPlayerDamage.crit, use the actually modified value.
+        // > Might backfire horrifically with Precise Critical.
+        let playerAcc = KinkyDungeonGetEvasion();
+		let playerCrit = KinkyDungeonGetCrit(playerAcc, KinkyDungeonPlayerDamage, undefined, KinkyDungeonPlayerDamage);
+
+        let critWeaponValid = KinkyDungeonPlayerDamage?.light
+            //|| !KinkyDungeonPlayerDamage?.massive && !KinkyDungeonPlayerDamage?.heavy
+            || KinkyDungeonPlayerDamage.events && KinkyDungeonPlayerDamage.events.find((someEvent) => someEvent.type == "ChangeDamageVulnerable")
+
+        if(critWeaponValid && playerCrit > spellweaverCrit){
+            spellweaverCrit = playerCrit;
         }
     }
     if(KinkyDungeonFlags.get("DLSB_Blademistress") && !arcaneArchery){

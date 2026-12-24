@@ -385,7 +385,7 @@ let DLSB_Spellblade_FF = {
 // Does nothing but set a flag that other parts of the class will check.
 let DLSB_Spellblade_Blademistress = {
     name: "DLSB_Blademistress", tags: ["utility", "offense"], school: "Special", manacost: 0, components: [],
-    classSpecific: "DLSB_Spellblade", prerequisite: "DLSB_Mageblade", hideWithout: "DLSB_Spellweaver",
+    classSpecific: "DLSB_Spellblade", prerequisite: "DLSB_Mageblade_Invis", hideWithout: "DLSB_Spellweaver",
     level:1, passive: true, type:"", onhit:"", time: 0, delay: 0, range: 0, lifetime: 0, power: 0, damage: "inert",
     events: [],
     learnFlags: ["DLSB_Blademistress"],     // Set a flag when you learn this spell, probably more performant than checking if you have the spell.
@@ -1748,7 +1748,7 @@ function DLSB_HandleDisplacementTrapTitle(data){
         // And did the trap actually trigger?
         if(data.prev == KDMapData.TrapsTriggered - 1){
             // Unlock the player title.
-            console.log("Title!")
+            //console.log("Title!")
             KinkyDungeonSetFlag("DLSB_UnlockRedMage", -1)
         }
     }
