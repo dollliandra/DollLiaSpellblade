@@ -1,3 +1,7 @@
+Version 0.61:
+======================
+- NEW: Balance Toggles - You can disable Flèche's Spellweaver requirement, or the Melee Mastery requirement to use 2H/Heavy/Massive with Spellblade techniques. 
+
 Version 0.60:
 ======================
 - NEW: Spindle - Spellblade's new starting weapon, a thrusting sword based off of a Turkish drop spindle.

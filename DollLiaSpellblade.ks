@@ -35,6 +35,12 @@ if (KDEventMapGeneric['afterModSettingsLoad'] != undefined) {
         addTextKey("KDModButtonDLSBMCM_TestSpellHitsDesc", TextGet("KDModButtonDLSBMCM_TestSpellHitsDescRow1") + "\n" + TextGet("KDModButtonDLSBMCM_TestSpellHitsDescRow2")  + "\n" + TextGet("KDModButtonDLSBMCM_TestSpellHitsDescRow3"))
         addTextKey("KDModButtonDLSBMCM_TestSpellHits", TextGet("KDModButtonDLSBMCM_TestSpellHitsRow1") + "\n" + TextGet("KDModButtonDLSBMCM_TestSpellHitsRow2"));
 
+        addTextKey("KDModButtonDLSBMCM_NerfFleche", TextGet("KDModButtonDLSBMCM_NerfFleche") + "\n" + TextGet("KDModButtonDLSBMCM_NerfFlecheRow2"));
+        addTextKey("KDModButtonDLSBMCM_NerfFlecheDesc", TextGet("KDModButtonDLSBMCM_NerfFlecheDescRow1") + "\n" + TextGet("KDModButtonDLSBMCM_NerfFlecheDescRow2"));
+
+        addTextKey("KDModButtonDLSBMCM_NerfHeavy", TextGet("KDModButtonDLSBMCM_NerfHeavy") + "\n" + TextGet("KDModButtonDLSBMCM_NerfHeavyRow2"));
+        addTextKey("KDModButtonDLSBMCM_NerfHeavyDesc", TextGet("KDModButtonDLSBMCM_NerfHeavyDescRow1") + "\n" + TextGet("KDModButtonDLSBMCM_NerfHeavyDescRow2") + "\n" + TextGet("KDModButtonDLSBMCM_NerfHeavyDescRow3"))
+        
         
         // Sanity check to make sure KDModSettings is NOT null. 
         if (KDModSettings == null) { 
@@ -60,8 +66,8 @@ if (KDEventMapGeneric['afterModSettingsLoad'] != undefined) {
                 {refvar: "DLSBMCM_Spacer", type: "text"},
                 {refvar: "DLSBMCM_ModCompatHeader", type: "text"},
                 {refvar: "DLSBMCM_TestSpellHits",  type: "boolean", default: true, block: undefined},
-                {refvar: "DLSBMCM_Spacer", type: "text"},
-                {refvar: "DLSBMCM_Spacer", type: "text"},
+                {refvar: "DLSBMCM_NerfFleche",  type: "boolean", default: true, block: undefined},
+                {refvar: "DLSBMCM_NerfHeavy",  type: "boolean", default: true, block: undefined},
                 {refvar: "DLSBMCM_Spacer", type: "text"},
 
                 // Page 1, Column 2
@@ -70,8 +76,8 @@ if (KDEventMapGeneric['afterModSettingsLoad'] != undefined) {
                 {refvar: "DLSBMCM_Spacer", type: "text"},
                 {refvar: "DLSBMCM_Spacer", type: "text"},
                 {refvar: "DLSBMCM_TestSpellHitsDesc", type: "text"},
-                {refvar: "DLSBMCM_Spacer", type: "text"},
-                {refvar: "DLSBMCM_Spacer", type: "text"},
+                {refvar: "DLSBMCM_NerfFlecheDesc", type: "text"},
+                {refvar: "DLSBMCM_NerfHeavyDesc", type: "text"},
                 {refvar: "DLSBMCM_Header_Meow", type: "text"},
             ]
         }
@@ -1408,10 +1414,12 @@ let DLSB_Spellblade_Displacement = {name: "DLSB_Displacement", tags: ["stamina",
 
 KDCustomCost["DLSB_Fleche"] = (data) => {
     if(KinkyDungeonSlowLevel < (KinkyDungeonStatsChoice.get("HeelWalker") ? 3 : 2)){
-        data.cost = Math.round(10 * -(KDAttackCost().attackCost + KDSprintCost(undefined, undefined, true))) + "SP+SWVR";
+        data.cost = Math.round(10 * -(KDAttackCost().attackCost + KDSprintCost(undefined, undefined, true))) + "SP";
+        data.cost += KDModSettings["DLSBMCM"]["DLSBMCM_NerfFleche"] ? "+SWVR" : ""
         data.color = KDBaseMint;
     }else{
-        data.cost = "999SP+SWVR";//"BOUND!";
+        data.cost = "999SP";//"BOUND!";
+        data.cost += KDModSettings["DLSBMCM"]["DLSBMCM_NerfFleche"] ? "+SWVR" : ""
         data.color = KDBaseOrange;
     }
 }
@@ -1503,7 +1511,7 @@ let TestSpellblade = (spell) => {
 
 
     // Test invalid weapon types if you don't have the upgrade.
-    if(!KinkyDungeonFlags.get("DLSB_Blademistress") && !weaponIsBow){
+    if(KDModSettings["DLSBMCM"]["DLSBMCM_NerfHeavy"] && !KinkyDungeonFlags.get("DLSB_Blademistress") && !weaponIsBow){
         // Weapon cannot be colossal
         if(KinkyDungeonPlayerDamage.tags && KinkyDungeonPlayerDamage.tags.includes("DLSE_Colossal")){
             KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_InvalidWeapon_Colossal"), KDBaseRed, 1, true);
@@ -1532,7 +1540,10 @@ let TestSpellblade = (spell) => {
         else if(spell.name == "DLSB_Displacement")  {KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_DisplacementFail_NoLegs"), KDBaseRed, 1, true);}
         return "Fail";
     }
-    if(spell.requireSpellweaver && !KDGameData.DollLia.Spellblade?.spellweaver[0]){
+    if(
+        (spell.requireSpellweaver && !KDGameData.DollLia.Spellblade?.spellweaver[0])
+        &&  KDModSettings["DLSBMCM"]["DLSBMCM_NerfFleche"]
+    ){
         KinkyDungeonSendTextMessage(8, TextGet("KDDLSB_FlecheFail_NoSpellweaver"), KDBaseRed, 1, true);
         return "Fail"
     }

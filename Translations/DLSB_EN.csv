@@ -21,6 +21,18 @@ KDModButtonDLSBMCM_TestSpellHitsDesc,"Disable this if another mod conflicts."
 KDModButtonDLSBMCM_Prep_ChaosChance,"Preparation Chaos Chance (35)"
 KDModButtonDLSBMCM_Prep_ChaosChanceDesc,"Chance that Preparation generates non-player effects."
 
+KDModButtonDLSBMCM_NerfFleche,"Flèche Requires Spellweaver"
+KDModButtonDLSBMCM_NerfFlecheRow2," Default: True"
+KDModButtonDLSBMCM_NerfFlecheDesc,"Disable this if you want the unnerfed version."
+KDModButtonDLSBMCM_NerfFlecheDescRow1,"Flèche requires Spellweaver for balance."
+KDModButtonDLSBMCM_NerfFlecheDescRow2,"Disable this if you want the unnerfed version."
+KDModButtonDLSBMCM_NerfHeavy,"Large Weapons Require Mastery"
+KDModButtonDLSBMCM_NerfHeavyRow2," Default: True"
+KDModButtonDLSBMCM_NerfHeavyDesc,"Disable this if you want the unnerfed version."
+KDModButtonDLSBMCM_NerfHeavyDescRow1,"Do large weapons require Melee Mastery"
+KDModButtonDLSBMCM_NerfHeavyDescRow2,"to use with Spellblade techniques?"
+KDModButtonDLSBMCM_NerfHeavyDescRow3,"Disable this if you want the unnerfed version."
+
 KinkyDungeonClassModeDLSB_Spellblade,Spellblade
 KinkyDungeonClassModeDescDLSB_Spellblade,"Start with 125 stamina and mana, plus Flèche, deftly wielding both blade and spell."
 
