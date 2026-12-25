@@ -1,5 +1,5 @@
         ^
-        |\       KD - Spellblade Class v0.60
+        |\       KD - Spellblade Class v0.61
 [///////| >====================----------
         |/               ~By Doll.Lia
         V
